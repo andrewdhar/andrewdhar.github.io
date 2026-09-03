@@ -527,36 +527,45 @@ function renderWork(){
   applyMode();
 }
 
-var auditTimer = null, auditT0 = 0;
 function processEmbeds(){
   if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-  auditT0 = Date.now();
-  clearInterval(auditTimer);
-  /* keep watching: Instagram sizes off-screen embeds lazily, so a reel low on
-     the page (often the most recent one) can load long after a fixed timeout.
-     Poll until every stage is settled instead of auditing just once or twice. */
-  auditTimer = setInterval(auditEmbeds, 500);
-  auditEmbeds();
-}
-/* the real failure mode is an iframe that loads but renders blank, not a missing one */
-function auditEmbeds(){
-  var elapsed = Date.now() - auditT0, done = true;
   state.pieces.forEach(function(p){
-    var el = built[p.id]; if(!el) return;
-    var stage = el.querySelector(".stage");
-    var frame = stage.querySelector("iframe");
-    var h = frame ? frame.getBoundingClientRect().height : 0;
-    if(h >= 200){                              /* loaded: drop any placeholder */
-      stage.classList.add("ready");
-      stage.classList.remove("failed");
-    } else if(elapsed > 12000){                /* only give up after a long grace… */
-      stage.classList.add("failed");
-      done = false;                            /* …but keep watching so a late load recovers */
-    } else {
-      done = false;
-    }
+    var el = built[p.id]; if(el) watchStage(el.querySelector(".stage"));
   });
-  if(done || elapsed > 60000) clearInterval(auditTimer);
+}
+/* a stage is "ready" once Instagram's iframe renders at a real size; the real
+   failure mode is an iframe that loads blank (stays tiny), not a missing one */
+function stageSized(stage){
+  var f = stage.querySelector("iframe");
+  return !!f && f.getBoundingClientRect().height >= 200;
+}
+function markReady(stage){ stage.classList.add("ready"); stage.classList.remove("failed"); }
+/* React whenever the embed appears or resizes — however late — so a reel that
+   loads long after page load always clears its placeholder. Instagram sizes
+   off-screen reels lazily, so a fixed timeout can quit before the last ones
+   render; observers never quit, so the fallback can't get stuck over a live embed. */
+function watchStage(stage){
+  if(stage._watched) return; stage._watched = true;
+  if(stageSized(stage)){ markReady(stage); return; }
+  var grace, ro = null;
+  function settle(){ if(stageSized(stage)){ markReady(stage); cleanup(); return true; } return false; }
+  function cleanup(){ clearTimeout(grace); if(ro) ro.disconnect(); mo.disconnect(); }
+  var mo = new MutationObserver(function(){
+    var f = stage.querySelector("iframe");
+    if(f && ro) ro.observe(f);   /* start watching the iframe's size once it exists */
+    settle();
+  });
+  /* childList: catch the iframe replacing the blockquote; attributes: catch
+     Instagram writing the iframe's height/style as it sizes (covers browsers
+     without ResizeObserver) */
+  mo.observe(stage, {childList:true, subtree:true, attributes:true, attributeFilter:["style","height","width"]});
+  if(window.ResizeObserver){
+    ro = new ResizeObserver(function(){ settle(); });
+    var f0 = stage.querySelector("iframe"); if(f0) ro.observe(f0);
+  }
+  /* if nothing has rendered after a grace period, show the fallback — but keep
+     the observers alive, so if it does load later the fallback is removed again */
+  grace = setTimeout(function(){ if(!settle()) stage.classList.add("failed"); }, 12000);
 }
 
 function renderHeader(){
