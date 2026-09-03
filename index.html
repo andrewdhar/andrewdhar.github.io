@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><title>Selected Work</title>
+<html><head><meta charset="utf-8"><title>Selected Work</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -438,24 +438,36 @@ function renderWork(){
   applyMode();
 }
 
-var w1 = null, w2 = null;
+var auditTimer = null, auditT0 = 0;
 function processEmbeds(){
   if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-  clearTimeout(w1); clearTimeout(w2);
-  w1 = setTimeout(auditEmbeds, 4000);
-  w2 = setTimeout(auditEmbeds, 10000);   /* embeds size late on slow connections */
+  auditT0 = Date.now();
+  clearInterval(auditTimer);
+  /* keep watching: Instagram sizes off-screen embeds lazily, so a reel low on
+     the page (often the most recent one) can load long after a fixed timeout.
+     Poll until every stage is settled instead of auditing just once or twice. */
+  auditTimer = setInterval(auditEmbeds, 500);
+  auditEmbeds();
 }
 /* the real failure mode is an iframe that loads but renders blank, not a missing one */
 function auditEmbeds(){
+  var elapsed = Date.now() - auditT0, done = true;
   state.pieces.forEach(function(p){
     var el = built[p.id]; if(!el) return;
     var stage = el.querySelector(".stage");
     var frame = stage.querySelector("iframe");
     var h = frame ? frame.getBoundingClientRect().height : 0;
-    var ok = h >= 200;
-    stage.classList.toggle("ready", ok);
-    stage.classList.toggle("failed", !ok);
+    if(h >= 200){                              /* loaded: drop any placeholder */
+      stage.classList.add("ready");
+      stage.classList.remove("failed");
+    } else if(elapsed > 12000){                /* only give up after a long grace… */
+      stage.classList.add("failed");
+      done = false;                            /* …but keep watching so a late load recovers */
+    } else {
+      done = false;
+    }
   });
+  if(done || elapsed > 60000) clearInterval(auditTimer);
 }
 
 function renderHeader(){
