@@ -1,0 +1,517 @@
+<!doctype html>
+<title>Selected Work</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --paper:#FBFBFC;
+  --surface:#FFFFFF;
+  --ink:#15171C;
+  --ink-2:#3D4350;
+  --muted:#767D8C;
+  --faint:#9AA1AE;
+  --rule:#E4E6EC;
+  --rule-2:#EEF0F4;
+  --accent:#27496F;
+  --accent-soft:#F0F3F8;
+  --stage:400px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+.page{max-width:1060px;margin:0 auto;padding:0 32px 140px}
+
+/* ---------- masthead ---------- */
+.mast{padding:96px 0 0}
+.name{
+  font-family:Newsreader,Georgia,"Times New Roman",serif;
+  font-weight:500;font-size:clamp(40px,6vw,62px);line-height:1.03;
+  letter-spacing:-.022em;margin:0;text-wrap:balance;
+}
+.tagline{
+  font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:var(--ink-2);
+  margin:20px 0 0;max-width:34ch;
+}
+.contact{
+  margin:30px 0 0;font-size:14.5px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
+}
+.contact [data-field]{color:var(--ink-2)}
+.mast-rule{height:1px;background:var(--rule);margin:64px 0 0}
+
+.section-label{
+  font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--faint);margin:56px 0 0;
+}
+
+/* ---------- pieces ---------- */
+.work{display:flex;flex-direction:column}
+.piece{
+  display:grid;grid-template-columns:var(--stage) 1fr;gap:0 60px;
+  align-items:start;padding:60px 0;border-top:1px solid var(--rule-2);
+}
+.piece:first-child{border-top:0;padding-top:34px}
+
+.stage{position:relative;min-width:0}
+.stage blockquote.instagram-media{
+  margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  border-radius:12px!important;
+}
+.stage iframe{border-radius:12px!important}
+.loading{
+  aspect-ratio:9/16;border-radius:12px;background:var(--surface);
+  border:1px solid var(--rule);display:grid;place-items:center;
+  font-size:13px;color:var(--faint);letter-spacing:.04em;
+}
+.stage.ready .loading{display:none}
+
+.fallback{
+  display:none;aspect-ratio:9/16;border-radius:12px;background:var(--surface);
+  border:1px solid var(--rule);padding:32px;flex-direction:column;
+  justify-content:flex-end;gap:14px;
+}
+.stage.failed .fallback{display:flex}
+.stage.failed .loading{display:none}
+.fallback p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.fallback .btn{
+  align-self:flex-start;display:inline-block;text-decoration:none;
+  background:var(--ink);color:#fff;border-radius:999px;padding:11px 20px;
+  font-size:14px;font-weight:500;
+}
+
+/* ---------- meta ---------- */
+.meta{padding-top:6px;min-width:0}
+.role{
+  font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 14px;
+}
+.title{
+  font-family:Newsreader,Georgia,serif;font-weight:500;
+  font-size:clamp(27px,3.2vw,34px);line-height:1.16;letter-spacing:-.018em;
+  margin:0;text-wrap:balance;
+}
+.desc{
+  margin:18px 0 0;font-size:16.5px;line-height:1.68;color:var(--ink-2);max-width:44ch;
+}
+.stat{
+  margin:20px 0 0;font-size:13px;color:var(--muted);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+.permalink{
+  display:inline-block;margin:26px 0 0;font-size:14px;font-weight:500;
+  text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px;
+  transition:border-color .15s;
+}
+.permalink:hover{border-bottom-color:var(--accent)}
+
+/* ---------- editing ---------- */
+[data-field][contenteditable="true"]{
+  outline:none;border-radius:4px;
+  box-shadow:0 0 0 1px transparent;transition:box-shadow .15s,background .15s;
+  cursor:text;
+}
+[data-field][contenteditable="true"]:hover{background:var(--accent-soft)}
+[data-field][contenteditable="true"]:focus{background:var(--accent-soft);box-shadow:0 0 0 1px #C3CFE0}
+[data-field]:empty::before{content:attr(data-ph);color:var(--faint);font-style:normal}
+body.published [data-field]:empty{display:none}
+
+.ctl{display:none;gap:8px;margin-top:26px;flex-wrap:wrap}
+body.editing .ctl{display:flex}
+.mini{
+  background:var(--surface);border:1px solid var(--rule);border-radius:7px;
+  padding:6px 11px;font-size:12.5px;color:var(--ink-2);cursor:pointer;transition:.15s;
+}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini.danger:hover{border-color:#C2453F;color:#C2453F}
+.mini:disabled{opacity:.35;cursor:default}
+.mini:disabled:hover{border-color:var(--rule);color:var(--ink-2)}
+
+/* ---------- add + toolbar ---------- */
+.addbar{display:none;gap:12px;margin-top:56px;padding-top:32px;border-top:1px solid var(--rule-2)}
+body.editing .addbar{display:flex;flex-wrap:wrap}
+.addbar input{
+  flex:1 1 320px;min-width:0;background:var(--surface);border:1px solid var(--rule);
+  border-radius:9px;padding:13px 15px;font-size:15px;
+}
+.addbar input::placeholder{color:var(--faint)}
+.addbar input:focus{outline:none;border-color:var(--accent)}
+.addbar button{
+  background:var(--ink);color:#fff;border:0;border-radius:9px;
+  padding:13px 24px;font-size:15px;font-weight:500;cursor:pointer;
+}
+.hint{margin:14px 0 0;font-size:13.5px;color:var(--muted);display:none}
+body.editing .hint{display:block}
+
+.toolbar{
+  position:fixed;right:22px;bottom:22px;z-index:50;display:flex;gap:8px;align-items:center;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+  border:1px solid var(--rule);border-radius:999px;padding:7px 8px;
+  box-shadow:0 6px 24px -10px rgba(20,25,40,.28);
+}
+body.published .toolbar{display:none}
+.tbtn{
+  background:none;border:0;border-radius:999px;padding:9px 17px;cursor:pointer;
+  font-size:13.5px;font-weight:500;color:var(--ink-2);transition:.15s;white-space:nowrap;
+}
+.tbtn:hover{background:var(--accent-soft);color:var(--accent)}
+.tbtn.on{background:var(--ink);color:#fff}
+.tbtn.on:hover{background:var(--ink);color:#fff}
+
+/* ---------- empty state ---------- */
+.ghost{padding:34px 0 0}
+.ghost-grid{display:grid;grid-template-columns:var(--stage) 1fr;gap:0 60px;align-items:start}
+.ghost-stage{
+  aspect-ratio:9/16;border:1px dashed #CDD3DE;border-radius:12px;
+  display:grid;place-items:center;text-align:center;padding:30px;
+  color:var(--faint);font-size:14px;line-height:1.6;
+}
+.ghost-meta{padding-top:6px;color:#B4BBC7}
+.ghost-meta .role{color:#C3C9D4}
+.ghost-meta .title{color:#B4BBC7}
+.ghost-meta .desc{color:#C3C9D4}
+
+.foot{
+  margin-top:96px;padding-top:26px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--faint);
+}
+
+@media (max-width:880px){
+  :root{--stage:100%}
+  .page{padding:0 22px 110px}
+  .mast{padding-top:64px}
+  .piece,.ghost-grid{grid-template-columns:1fr;gap:30px 0}
+  .stage{max-width:420px}
+  .meta{padding-top:0}
+  .toolbar{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{},"pieces":[]}</script>
+
+<div class="page">
+  <header class="mast">
+    <h1 class="name" data-field="name" data-single data-ph="Your name">Andrew Dharmawan</h1>
+    <p class="tagline" data-field="tagline" data-single data-ph="One line on what you make and who you make it for.">Filmmaker and short-form editor. I shoot, cut, and sound-design vertical video that people finish watching.</p>
+    <div class="contact">
+      <span data-field="email" data-single data-ph="email@example.com"></span>
+      <span data-field="instagram" data-single data-ph="@yourhandle">@andn.mov</span>
+      <span data-field="location" data-single data-ph="City"></span>
+    </div>
+    <div class="mast-rule"></div>
+    <p class="section-label">Selected work</p>
+  </header>
+
+  <main class="work" id="work"></main>
+
+  <div class="addbar">
+    <input id="url-input" type="url" placeholder="Paste an Instagram reel link…" autocomplete="off">
+    <button id="add-btn">Add reel</button>
+  </div>
+  <p class="hint">Open a reel on instagram.com, copy the link from the address bar or the Share menu, and paste it here. The post has to be on a public account to embed.</p>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<div class="toolbar">
+  <button class="tbtn" id="mode-btn">Edit</button>
+  <button class="tbtn" id="export-btn">Export page</button>
+</div>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+var PRISTINE = document.documentElement.outerHTML;
+
+/* ---------------- state ---------------- */
+var LS = "selectedwork.v1";
+var HEADER_DEFAULTS = {
+  name: "Andrew Dharmawan",
+  tagline: "Filmmaker and short-form editor. I shoot, cut, and sound-design vertical video that people finish watching.",
+  email: "", instagram: "@andn.mov", location: ""
+};
+var state = load();
+var editMode = false;
+var built = {};       /* id -> piece element, so embeds are never rebuilt */
+
+function readSeed(){
+  try{ return JSON.parse(document.getElementById("pf-state").textContent); }catch(e){ return null; }
+}
+function load(){
+  var seed = readSeed() || {}, local = null;
+  try{ local = JSON.parse(localStorage.getItem(LS) || "null"); }catch(e){}
+  /* a page exported as published always wins: it is the finished artifact */
+  var src = seed.published ? seed : (local || seed);
+  var h = {}, k;
+  for(k in HEADER_DEFAULTS) h[k] = (src.header && src.header[k] != null) ? src.header[k] : HEADER_DEFAULTS[k];
+  return {v:1, published: !!seed.published, header:h, pieces: (src.pieces || []).slice()};
+}
+var t = null;
+function save(){
+  if(state.published) return;
+  clearTimeout(t);
+  t = setTimeout(function(){
+    try{ localStorage.setItem(LS, JSON.stringify({v:1, header:state.header, pieces:state.pieces})); }catch(e){}
+  }, 200);
+}
+
+/* ---------------- helpers ---------------- */
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function uid(){ return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,5); }
+function byId(id){
+  for(var i=0;i<state.pieces.length;i++) if(state.pieces[i].id === id) return state.pieces[i];
+  return null;
+}
+/* accepts /reel/, /reels/, /p/, /tv/ with or without query or trailing slash */
+function parseIG(u){
+  var m = String(u).trim().match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+  if(!m) return null;
+  return {kind: m[1].toLowerCase() === "reels" ? "reel" : m[1].toLowerCase(), code: m[2]};
+}
+function permalink(p){ return "https://www.instagram.com/" + p.kind + "/" + p.code + "/"; }
+
+/* ---------------- build one piece ---------------- */
+function buildPiece(p){
+  var el = document.createElement("article");
+  el.className = "piece";
+  el.dataset.id = p.id;
+
+  var link = permalink(p);
+  el.innerHTML =
+    '<div class="stage">' +
+      '<div class="loading">Loading from Instagram…</div>' +
+      '<blockquote class="instagram-media" data-instgrm-version="14" ' +
+        'data-instgrm-permalink="' + esc(link) + '?utm_source=ig_embed"></blockquote>' +
+      '<div class="fallback"><p>This reel couldn’t load in the page. It may be from a private account, ' +
+        'or the post was removed.</p><a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram</a></div>' +
+    '</div>' +
+    '<div class="meta">' +
+      '<p class="role" data-field="role" data-single data-ph="Directed · Shot · Edited"></p>' +
+      '<h2 class="title" data-field="title" data-single data-ph="Untitled"></h2>' +
+      '<p class="desc" data-field="desc" data-single data-ph="One or two lines: the brief, the constraint you were working under, and what you did about it."></p>' +
+      '<p class="stat" data-field="stat" data-single data-ph="Optional — views, saves, or a client name"></p>' +
+      '<a class="permalink" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>' +
+      '<div class="ctl">' +
+        '<button class="mini" data-move="up">Move up</button>' +
+        '<button class="mini" data-move="down">Move down</button>' +
+        '<button class="mini danger" data-remove="1">Remove</button>' +
+      '</div>' +
+    '</div>';
+
+  setField(el, "role", p.role);
+  setField(el, "title", p.title);
+  setField(el, "desc", p.desc);
+  setField(el, "stat", p.stat);
+  return el;
+}
+function setField(scope, name, val){
+  var el = scope.querySelector('[data-field="' + name + '"]');
+  if(el) el.textContent = val || "";
+}
+
+/* ---------------- render ---------------- */
+function renderWork(){
+  var work = document.getElementById("work");
+
+  if(!state.pieces.length){
+    work.innerHTML =
+      '<div class="ghost"><div class="ghost-grid">' +
+        '<div class="ghost-stage"><span>Your first reel plays here,<br>full height, at this size.</span></div>' +
+        '<div class="ghost-meta"><p class="role">Directed · Shot · Edited</p>' +
+        '<h2 class="title">The title you give the piece</h2>' +
+        '<p class="desc">Two lines on the brief, the constraint, and what you did about it — the part an employer can’t get from watching.</p></div>' +
+      '</div></div>';
+    return;
+  }
+
+  var frag = document.createDocumentFragment();
+  state.pieces.forEach(function(p){
+    if(!built[p.id]) built[p.id] = buildPiece(p);
+    frag.appendChild(built[p.id]);          /* reuse keeps loaded embeds alive */
+  });
+  work.innerHTML = "";
+  work.appendChild(frag);
+
+  state.pieces.forEach(function(p, i){
+    var el = built[p.id];
+    el.querySelector('[data-move="up"]').disabled = (i === 0);
+    el.querySelector('[data-move="down"]').disabled = (i === state.pieces.length - 1);
+  });
+
+  processEmbeds();
+  applyMode();
+}
+
+var w1 = null, w2 = null;
+function processEmbeds(){
+  if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+  clearTimeout(w1); clearTimeout(w2);
+  w1 = setTimeout(auditEmbeds, 4000);
+  w2 = setTimeout(auditEmbeds, 10000);   /* embeds size late on slow connections */
+}
+/* the real failure mode is an iframe that loads but renders blank, not a missing one */
+function auditEmbeds(){
+  state.pieces.forEach(function(p){
+    var el = built[p.id]; if(!el) return;
+    var stage = el.querySelector(".stage");
+    var frame = stage.querySelector("iframe");
+    var h = frame ? frame.getBoundingClientRect().height : 0;
+    var ok = h >= 200;
+    stage.classList.toggle("ready", ok);
+    stage.classList.toggle("failed", !ok);
+  });
+}
+
+function renderHeader(){
+  var k;
+  for(k in HEADER_DEFAULTS) setField(document, k, state.header[k]);
+  document.title = (state.header.name ? state.header.name + " — " : "") + "Selected Work";
+  var n = state.pieces.length;
+  document.getElementById("foot").textContent =
+    n ? n + (n === 1 ? " piece" : " pieces") + " · Reels are embedded live from Instagram" : "";
+}
+
+function applyMode(){
+  document.body.classList.toggle("editing", editMode && !state.published);
+  document.body.classList.toggle("published", state.published);
+  var on = editMode && !state.published;
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    el.setAttribute("contenteditable", on ? "true" : "false");
+  });
+  var btn = document.getElementById("mode-btn");
+  btn.textContent = on ? "Done" : "Edit";
+  btn.classList.toggle("on", on);
+}
+
+function render(){ renderHeader(); renderWork(); applyMode(); }
+
+/* ---------------- editing ---------------- */
+document.addEventListener("input", function(e){
+  var el = e.target.closest("[data-field]");
+  if(!el || !editMode || state.published) return;
+  var name = el.dataset.field;
+  var host = el.closest("[data-id]");
+  var val = el.textContent.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  if(host){ var p = byId(host.dataset.id); if(p) p[name] = val; }
+  else { state.header[name] = val; if(name === "name") renderHeaderTitle(); }
+  save();
+});
+function renderHeaderTitle(){
+  document.title = (state.header.name ? state.header.name + " — " : "") + "Selected Work";
+}
+
+/* keep pasted text plain, and keep single-line fields single-line */
+document.addEventListener("paste", function(e){
+  var el = e.target.closest('[contenteditable="true"]');
+  if(!el) return;
+  e.preventDefault();
+  var txt = ((e.clipboardData || window.clipboardData).getData("text/plain") || "").replace(/\s+/g, " ");
+  document.execCommand("insertText", false, txt);
+});
+document.addEventListener("keydown", function(e){
+  var el = e.target.closest("[data-field]");
+  if(el && e.key === "Enter" && el.hasAttribute("data-single")){ e.preventDefault(); el.blur(); }
+  if(el && e.key === "Escape"){ el.blur(); }
+});
+/* an emptied field must really be empty so its placeholder shows */
+document.addEventListener("blur", function(e){
+  var el = e.target.closest && e.target.closest("[data-field]");
+  if(el && !el.textContent.trim()) el.innerHTML = "";
+}, true);
+
+/* ---------------- actions ---------------- */
+function addReel(){
+  var input = document.getElementById("url-input");
+  var parsed = parseIG(input.value);
+  if(!parsed){
+    input.value = "";
+    input.placeholder = "That doesn’t look like an Instagram link — try instagram.com/reel/…";
+    return;
+  }
+  var dupe = state.pieces.some(function(p){ return p.code === parsed.code; });
+  if(dupe){ input.value = ""; input.placeholder = "That reel is already on the page."; return; }
+  state.pieces.push({id:uid(), kind:parsed.kind, code:parsed.code, title:"", role:"", desc:"", stat:""});
+  input.value = "";
+  input.placeholder = "Paste an Instagram reel link…";
+  save(); render();
+  var last = built[state.pieces[state.pieces.length - 1].id];
+  if(last) last.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+document.getElementById("add-btn").onclick = addReel;
+document.getElementById("url-input").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); addReel(); }
+});
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-move],[data-remove]");
+  if(!b) return;
+  var host = b.closest("[data-id]"); if(!host) return;
+  var id = host.dataset.id;
+  var i = state.pieces.findIndex(function(p){ return p.id === id; });
+  if(i < 0) return;
+
+  if(b.dataset.remove){
+    state.pieces.splice(i, 1);
+    delete built[id];
+  } else {
+    var j = b.dataset.move === "up" ? i - 1 : i + 1;
+    if(j < 0 || j >= state.pieces.length) return;
+    var tmp = state.pieces[i]; state.pieces[i] = state.pieces[j]; state.pieces[j] = tmp;
+  }
+  save(); render();
+});
+
+document.getElementById("mode-btn").onclick = function(){
+  editMode = !editMode;
+  if(!editMode){
+    var f = document.activeElement;
+    if(f && f.blur) f.blur();
+  }
+  applyMode();
+};
+
+/* ---------------- export a finished, uneditable copy ---------------- */
+var STATE_RE = /<script type="application\/json" id="pf-state">[\s\S]*?<\/script>/;
+document.getElementById("export-btn").onclick = function(){
+  var payload = {v:1, published:true, header:state.header, pieces:state.pieces};
+  var json = JSON.stringify(payload).replace(/</g, "\\u003c");
+  var doc = PRISTINE.replace(STATE_RE, function(){
+    return '<script type="application/json" id="pf-state">' + json + '<\/script>';
+  });
+  if(!/^\s*<!doctype/i.test(doc)) doc = "<!doctype html>\n" + doc;
+
+  /* index.html so a host serves it at the bare URL, not /some-name.html */
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([doc], {type:"text/html"}));
+  a.download = "index.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+
+  var btn = document.getElementById("export-btn");
+  btn.textContent = "Saved as index.html";
+  setTimeout(function(){ btn.textContent = "Export page"; }, 2200);
+};
+
+/* ---------------- go ---------------- */
+render();
+if(state.published) editMode = false;
+window.addEventListener("load", processEmbeds);
+</script>
