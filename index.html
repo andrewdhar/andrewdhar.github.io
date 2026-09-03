@@ -1,9 +1,9 @@
 <!doctype html>
-<title>Selected Work</title>
+<html><head><title>Selected Work</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
 
 <style>
 :root{
@@ -17,7 +17,11 @@
   --rule-2:#EEF0F4;
   --accent:#27496F;
   --accent-soft:#F0F3F8;
-  --stage:400px;
+  /* How wide the reel plays — the one number to turn.
+     Instagram's embed is roughly square, not 9:16, so height tracks width
+     about 1:1 (at 600 the embed measures 607). The real ceiling is the text
+     column: page is 1240, so past ~700 the copy drops under its 44ch measure. */
+  --reel:600px;
 }
 
 *{box-sizing:border-box}
@@ -35,7 +39,7 @@ button,input{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 
-.page{max-width:1060px;margin:0 auto;padding:0 32px 140px}
+.page{max-width:1240px;margin:0 auto;padding:0 32px 140px}
 
 /* ---------- masthead ---------- */
 .mast{padding:96px 0 0}
@@ -44,6 +48,24 @@ a{color:var(--accent)}
   font-weight:500;font-size:clamp(40px,6vw,62px);line-height:1.03;
   letter-spacing:-.022em;margin:0;text-wrap:balance;
 }
+/* name left, numbers right, sitting on the same baseline */
+.mast-top{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:18px 48px;flex-wrap:wrap;
+}
+.mast-top .name{flex:0 1 auto;min-width:0}
+.stats{display:flex;gap:0 34px;margin:0;padding:0}
+.stats div{text-align:right}
+.stats dt{
+  font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 3px;
+}
+.stats dd{
+  margin:0;font-weight:700;font-size:19px;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+/* an unfilled number shouldn't leave its label stranded */
+body.published .stats div:has(dd:empty){display:none}
 .tagline{
   font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;
   font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:var(--ink-2);
@@ -64,8 +86,9 @@ a{color:var(--accent)}
 /* ---------- pieces ---------- */
 .work{display:flex;flex-direction:column}
 .piece{
-  display:grid;grid-template-columns:var(--stage) 1fr;gap:0 60px;
-  align-items:start;padding:60px 0;border-top:1px solid var(--rule-2);
+  display:grid;grid-template-columns:minmax(0,var(--reel)) 1fr;gap:0 60px;
+  /* half-and-half: a tall reel dwarfs the copy, so sit the text at its middle */
+  align-items:center;padding:72px 0;border-top:1px solid var(--rule-2);
 }
 .piece:first-child{border-top:0;padding-top:34px}
 
@@ -74,7 +97,12 @@ a{color:var(--accent)}
   margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;
   border-radius:12px!important;
 }
-.stage iframe{border-radius:12px!important}
+/* embed.js writes an inline width on the iframe (and clamps it to 326–658px),
+   which leaves it floating in the middle of a half-page column — override it */
+.stage iframe{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  border-radius:12px!important;
+}
 .loading{
   aspect-ratio:9/16;border-radius:12px;background:var(--surface);
   border:1px solid var(--rule);display:grid;place-items:center;
@@ -97,14 +125,14 @@ a{color:var(--accent)}
 }
 
 /* ---------- meta ---------- */
-.meta{padding-top:6px;min-width:0}
+.meta{min-width:0}
 .role{
   font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
   color:var(--faint);margin:0 0 14px;
 }
 .title{
   font-family:Newsreader,Georgia,serif;font-weight:500;
-  font-size:clamp(27px,3.2vw,34px);line-height:1.16;letter-spacing:-.018em;
+  font-size:clamp(28px,3.4vw,39px);line-height:1.14;letter-spacing:-.02em;
   margin:0;text-wrap:balance;
 }
 .desc{
@@ -174,9 +202,37 @@ body.published .toolbar{display:none}
 .tbtn.on{background:var(--ink);color:#fff}
 .tbtn.on:hover{background:var(--ink);color:#fff}
 
+/* ---------- boot screen ---------- */
+#boot{
+  position:fixed;inset:0;z-index:100;background:var(--paper);
+  display:grid;place-items:center;text-align:center;padding:0 24px;
+  transition:opacity .55s ease,visibility .55s;
+  /* failsafe: if the JS below ever throws, the curtain still lifts */
+  animation:boot-failsafe 1ms 9s forwards;
+}
+#boot.gone{opacity:0;visibility:hidden;pointer-events:none;animation:none}
+@keyframes boot-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+.boot-name{
+  font-family:Newsreader,Georgia,serif;font-weight:500;
+  font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:0;color:var(--ink);
+}
+.boot-sub{margin:13px 0 0;font-size:13.5px;color:var(--faint)}
+.boot-bar{
+  margin:28px auto 0;width:148px;height:2px;
+  background:var(--rule);border-radius:2px;overflow:hidden;
+}
+.boot-bar i{
+  display:block;height:100%;width:38%;border-radius:2px;
+  background:var(--accent);animation:boot-slide 1.15s ease-in-out infinite;
+}
+@keyframes boot-slide{0%{transform:translateX(-115%)}100%{transform:translateX(380%)}}
+@media (prefers-reduced-motion:reduce){
+  .boot-bar i{animation:none;width:100%;opacity:.5}
+}
+
 /* ---------- empty state ---------- */
 .ghost{padding:34px 0 0}
-.ghost-grid{display:grid;grid-template-columns:var(--stage) 1fr;gap:0 60px;align-items:start}
+.ghost-grid{display:grid;grid-template-columns:minmax(0,var(--reel)) 1fr;gap:0 60px;align-items:center}
 .ghost-stage{
   aspect-ratio:9/16;border:1px dashed #CDD3DE;border-radius:12px;
   display:grid;place-items:center;text-align:center;padding:30px;
@@ -193,27 +249,46 @@ body.published .toolbar{display:none}
 }
 
 @media (max-width:880px){
-  :root{--stage:100%}
+  :root{--reel:100%}
   .page{padding:0 22px 110px}
   .mast{padding-top:64px}
   .piece,.ghost-grid{grid-template-columns:1fr;gap:30px 0}
   .stage{max-width:420px}
   .meta{padding-top:0}
+  /* wrapped under the name, right-aligned numbers read as stray */
+  .mast-top{gap:22px 0}
+  .stats{gap:0 30px}
+  .stats div{text-align:left}
   .toolbar{right:14px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
-<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{},"pieces":[]}</script>
+<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456"},"pieces":[{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recet trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds"},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content"},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":""},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First"},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well"},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":""},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":""},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack."},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":""},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time."},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":""},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content."}]}</script>
+
+</head><body><div id="boot">
+  <div>
+    <p class="boot-name" id="boot-name">Andrew Dharmawan</p>
+    <p class="boot-sub">Loading the work…</p>
+    <div class="boot-bar"><i></i></div>
+  </div>
+</div>
 
 <div class="page">
   <header class="mast">
-    <h1 class="name" data-field="name" data-single data-ph="Your name">Andrew Dharmawan</h1>
-    <p class="tagline" data-field="tagline" data-single data-ph="One line on what you make and who you make it for.">Filmmaker and short-form editor. I shoot, cut, and sound-design vertical video that people finish watching.</p>
+    <div class="mast-top">
+      <h1 class="name" data-field="name" data-single="" data-ph="Your name">Andrew Dharmawan</h1>
+      <dl class="stats">
+        <div><dt>Followers</dt><dd data-field="followers" data-single="" data-ph="—"></dd></div>
+        <div><dt>Views</dt><dd data-field="views" data-single="" data-ph="—"></dd></div>
+        <div><dt>Likes</dt><dd data-field="likes" data-single="" data-ph="—"></dd></div>
+      </dl>
+    </div>
+    <p class="tagline" data-field="tagline" data-single="" data-ph="One line on what you make and who you make it for.">Filmmaker and short-form editor. I shoot, cut, and sound-design vertical video that people finish watching.</p>
     <div class="contact">
-      <span data-field="email" data-single data-ph="email@example.com"></span>
-      <span data-field="instagram" data-single data-ph="@yourhandle">@andn.mov</span>
-      <span data-field="location" data-single data-ph="City"></span>
+      <span data-field="email" data-single="" data-ph="email@example.com"></span>
+      <span data-field="instagram" data-single="" data-ph="@yourhandle">@andn.mov</span>
+      <span data-field="location" data-single="" data-ph="City"></span>
     </div>
     <div class="mast-rule"></div>
     <p class="section-label">Selected work</p>
@@ -235,7 +310,7 @@ body.published .toolbar{display:none}
   <button class="tbtn" id="export-btn">Export page</button>
 </div>
 
-<script async src="https://www.instagram.com/embed.js"></script>
+<script async="" src="https://www.instagram.com/embed.js"></script>
 <script>
 var PRISTINE = document.documentElement.outerHTML;
 
@@ -244,7 +319,8 @@ var LS = "selectedwork.v1";
 var HEADER_DEFAULTS = {
   name: "Andrew Dharmawan",
   tagline: "Filmmaker and short-form editor. I shoot, cut, and sound-design vertical video that people finish watching.",
-  email: "", instagram: "@andn.mov", location: ""
+  email: "", instagram: "@andn.mov", location: "",
+  followers: "", views: "", likes: ""
 };
 var state = load();
 var editMode = false;
@@ -260,7 +336,10 @@ function load(){
   var src = seed.published ? seed : (local || seed);
   var h = {}, k;
   for(k in HEADER_DEFAULTS) h[k] = (src.header && src.header[k] != null) ? src.header[k] : HEADER_DEFAULTS[k];
-  return {v:1, published: !!seed.published, header:h, pieces: (src.pieces || []).slice()};
+  var pieces = (src.pieces || []).slice();
+  /* nothing added locally yet? fall back to whatever shipped in the file */
+  if(!pieces.length && seed.pieces && seed.pieces.length) pieces = seed.pieces.slice();
+  return {v:1, published: !!seed.published, header:h, pieces: pieces};
 }
 var t = null;
 function save(){
@@ -510,8 +589,37 @@ document.getElementById("export-btn").onclick = function(){
   setTimeout(function(){ btn.textContent = "Export page"; }, 2200);
 };
 
+/* ---------------- boot curtain ---------------- */
+var boot = document.getElementById("boot"), bootDone = false, bootT0 = Date.now();
+
+function dropBoot(){
+  if(bootDone) return;
+  bootDone = true;
+  boot.classList.add("gone");
+  setTimeout(function(){ if(boot.parentNode) boot.parentNode.removeChild(boot); }, 700);
+}
+/* only wait on what's above the fold — ten reels shouldn't hold the curtain */
+function bootReady(){
+  var n = Math.min(3, state.pieces.length), ok = 0;
+  for(var i = 0; i < n; i++){
+    var el = built[state.pieces[i].id]; if(!el) continue;
+    var stage = el.querySelector(".stage");
+    var frame = stage.querySelector("iframe");
+    if(stage.classList.contains("failed") ||
+       (frame && frame.getBoundingClientRect().height >= 200)) ok++;
+  }
+  return ok >= n;
+}
+function bootPoll(){
+  if(bootDone) return;
+  if(!state.pieces.length || bootReady() || Date.now() - bootT0 > 7000) return dropBoot();
+  setTimeout(bootPoll, 250);
+}
+
 /* ---------------- go ---------------- */
 render();
 if(state.published) editMode = false;
+document.getElementById("boot-name").textContent = state.header.name || "Selected work";
+setTimeout(bootPoll, 400);   /* a floor, so a warm cache doesn't just flash */
 window.addEventListener("load", processEmbeds);
-</script>
+</script></body></html>
