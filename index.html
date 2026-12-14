@@ -331,9 +331,50 @@ body{transition:background .35s ease, color .35s ease}
   :root:not([data-theme="light"]) .sun-and-moon .mask-dot{transform:translateX(-6px);transition-delay:.15s}
 }
 @media (max-width:880px){.theme-toggle{top:14px;right:14px;width:40px;height:40px}}
+
+/* ---------- category filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:32px 0 0}
+.filters:empty{display:none}
+.chip{
+  background:var(--surface);border:1px solid var(--rule);color:var(--ink-2);
+  border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:500;
+  cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.chip:active{transform:scale(.96)}
+.no-match{color:var(--faint);font-size:15px;margin:36px 0 0}
+
+/* category manager — edit mode only */
+.cat-manager{display:none;gap:9px;flex-wrap:wrap;align-items:center;
+  margin:14px 0 0;padding:14px 0 0;border-top:1px dashed var(--rule-2)}
+body.editing .cat-manager{display:flex}
+.cm-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.cm-pill{display:inline-flex;align-items:center;gap:2px;background:var(--accent-soft);
+  border:1px solid var(--rule);border-radius:999px;padding:4px 6px 4px 13px}
+.cm-name{font-size:13px;color:var(--ink-2);outline:none;min-width:12px}
+.cm-name:focus{color:var(--accent)}
+.cm-del{background:none;border:0;color:var(--faint);cursor:pointer;font-size:17px;line-height:1;padding:0 7px;border-radius:999px}
+.cm-del:hover{color:#C2453F}
+.cm-add{display:inline-flex;gap:6px}
+.cm-add input{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:13px;min-width:0;width:150px;color:inherit}
+.cm-add input:focus{outline:none;border-color:var(--accent)}
+.cm-add button{background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:999px;padding:6px 15px;font-size:13px;font-weight:500;cursor:pointer}
+
+/* per-reel tags */
+.tagrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:18px 0 0}
+.tagrow:empty{display:none}
+.tr-label{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+.tr-hint{font-size:12.5px;color:var(--faint)}
+.tag-toggle{background:var(--surface);border:1px dashed var(--rule);color:var(--muted);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;transition:.13s}
+.tag-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.tag-toggle.on{background:var(--accent-soft);border-style:solid;border-color:var(--accent);color:var(--accent);font-weight:500}
+.tag-pill{display:inline-block;background:var(--accent-soft);border:1px solid var(--rule-2);
+  color:var(--muted);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:500}
 </style>
 
-<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4"},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer"},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit"},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":""},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series"},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog"},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recet trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds"},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content"},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":""},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First"},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well"},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":""},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":""},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack."},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":""},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time."},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":""},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content."}]}</script>
+<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"]},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"]},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recet trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"]},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[]},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
 
 </head><body><div id="boot">
   <div>
@@ -383,6 +424,9 @@ body{transition:background .35s ease, color .35s ease}
     <p class="section-label">Selected work</p>
   </header>
 
+  <nav class="filters" id="filters" aria-label="Filter work by category"></nav>
+  <div class="cat-manager" id="cat-manager"></div>
+
   <main class="work" id="work"></main>
 
   <div class="addbar">
@@ -411,8 +455,13 @@ var HEADER_DEFAULTS = {
   email: "", instagram: "@andn.mov", location: "",
   followers: "", views: "", likes: ""
 };
+var EDIT_PARAM = /[?&]edit\b/.test(location.search);
 var state = load();
+/* editing is allowed on an unpublished draft, or on the published page when
+   ?edit is in the URL (so you can customize the live site; visitors can't) */
+var editable = !state.published || EDIT_PARAM;
 var editMode = false;
+var activeFilter = null;
 var built = {};       /* id -> piece element, so embeds are never rebuilt */
 
 function readSeed(){
@@ -421,21 +470,28 @@ function readSeed(){
 function load(){
   var seed = readSeed() || {}, local = null;
   try{ local = JSON.parse(localStorage.getItem(LS) || "null"); }catch(e){}
-  /* a page exported as published always wins: it is the finished artifact */
-  var src = seed.published ? seed : (local || seed);
+  /* a page exported as published always wins: it is the finished artifact —
+     unless ?edit is in the URL, then load the local working copy to edit */
+  var src = (seed.published && !EDIT_PARAM) ? seed : (local || seed);
   var h = {}, k;
   for(k in HEADER_DEFAULTS) h[k] = (src.header && src.header[k] != null) ? src.header[k] : HEADER_DEFAULTS[k];
   var pieces = (src.pieces || []).slice();
   /* nothing added locally yet? fall back to whatever shipped in the file */
   if(!pieces.length && seed.pieces && seed.pieces.length) pieces = seed.pieces.slice();
-  return {v:1, published: !!seed.published, header:h, pieces: pieces};
+  pieces = pieces.map(function(p){
+    var q = {}; for(var k in p) q[k] = p[k];
+    q.tags = Array.isArray(p.tags) ? p.tags.slice() : [];
+    return q;
+  });
+  var categories = (src.categories || seed.categories || []).slice();
+  return {v:1, published: !!seed.published, header:h, pieces: pieces, categories: categories};
 }
 var t = null;
 function save(){
-  if(state.published) return;
+  if(!editable) return;
   clearTimeout(t);
   t = setTimeout(function(){
-    try{ localStorage.setItem(LS, JSON.stringify({v:1, header:state.header, pieces:state.pieces})); }catch(e){}
+    try{ localStorage.setItem(LS, JSON.stringify({v:1, header:state.header, pieces:state.pieces, categories:state.categories})); }catch(e){}
   }, 200);
 }
 
@@ -476,6 +532,7 @@ function buildPiece(p){
       '<p class="desc" data-field="desc" data-single data-ph="One or two lines: the brief, the constraint you were working under, and what you did about it."></p>' +
       '<p class="stat" data-field="stat" data-single data-ph="Optional — views, saves, or a client name"></p>' +
       '<a class="permalink" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>' +
+      '<div class="tagrow" data-tagrow></div>' +
       '<div class="ctl">' +
         '<button class="mini" data-move="up">Move up</button>' +
         '<button class="mini" data-move="down">Move down</button>' +
@@ -509,18 +566,22 @@ function renderWork(){
     return;
   }
 
+  var shown = state.pieces.filter(matchesFilter);
   var frag = document.createDocumentFragment();
-  state.pieces.forEach(function(p){
+  shown.forEach(function(p){
     if(!built[p.id]) built[p.id] = buildPiece(p);
+    renderTagRow(built[p.id], p);
     frag.appendChild(built[p.id]);          /* reuse keeps loaded embeds alive */
   });
   work.innerHTML = "";
-  work.appendChild(frag);
+  if(shown.length) work.appendChild(frag);
+  else work.innerHTML = '<p class="no-match">No reels tagged “' + esc(activeFilter || "") + '” yet.</p>';
 
   state.pieces.forEach(function(p, i){
-    var el = built[p.id];
-    el.querySelector('[data-move="up"]').disabled = (i === 0);
-    el.querySelector('[data-move="down"]').disabled = (i === state.pieces.length - 1);
+    var el = built[p.id]; if(!el) return;
+    var up = el.querySelector('[data-move="up"]'), dn = el.querySelector('[data-move="down"]');
+    if(up) up.disabled = (i === 0);
+    if(dn) dn.disabled = (i === state.pieces.length - 1);
   });
 
   processEmbeds();
@@ -578,15 +639,90 @@ function renderHeader(){
 }
 
 function applyMode(){
-  document.body.classList.toggle("editing", editMode && !state.published);
-  document.body.classList.toggle("published", state.published);
-  var on = editMode && !state.published;
+  var on = editMode && editable;
+  document.body.classList.toggle("editing", on);
+  document.body.classList.toggle("published", state.published && !editable);
   document.querySelectorAll("[data-field]").forEach(function(el){
     el.setAttribute("contenteditable", on ? "true" : "false");
   });
   var btn = document.getElementById("mode-btn");
   btn.textContent = on ? "Done" : "Edit";
   btn.classList.toggle("on", on);
+  renderFilters();
+  renderCatManager();
+  refreshTagRows();
+}
+
+/* ---------------- categories & tags ---------------- */
+function matchesFilter(p){
+  return !activeFilter || (p.tags && p.tags.indexOf(activeFilter) >= 0);
+}
+function renderFilters(){
+  var el = document.getElementById("filters"); if(!el) return;
+  var cats = state.categories || [];
+  if(activeFilter && cats.indexOf(activeFilter) < 0) activeFilter = null;
+  if(!cats.length){ el.innerHTML = ""; return; }
+  var html = '<button class="chip' + (activeFilter===null?' on':'') + '" type="button" data-filter="">All</button>';
+  cats.forEach(function(c){
+    html += '<button class="chip' + (activeFilter===c?' on':'') + '" type="button" data-filter="' + esc(c) + '">' + esc(c) + '</button>';
+  });
+  el.innerHTML = html;
+}
+function renderCatManager(){
+  var el = document.getElementById("cat-manager"); if(!el) return;
+  var cats = state.categories || [];
+  var html = '<span class="cm-label">Categories</span>';
+  cats.forEach(function(c){
+    html += '<span class="cm-pill"><span class="cm-name" contenteditable="true" spellcheck="false" data-cat="' + esc(c) + '">' + esc(c) + '</span>' +
+            '<button class="cm-del" type="button" data-delcat="' + esc(c) + '" aria-label="Remove category">&times;</button></span>';
+  });
+  html += '<span class="cm-add"><input id="cat-input" type="text" placeholder="New category" autocomplete="off"><button id="cat-add-btn" type="button">Add</button></span>';
+  el.innerHTML = html;
+}
+function renderTagRow(el, p){
+  var row = el.querySelector('[data-tagrow]'); if(!row) return;
+  var cats = state.categories || [];
+  if(editMode && editable){
+    var html = '<span class="tr-label">Tags</span>';
+    if(!cats.length){ row.innerHTML = html + '<span class="tr-hint">add a category below first</span>'; return; }
+    cats.forEach(function(c){
+      var sel = (p.tags||[]).indexOf(c) >= 0;
+      html += '<button class="tag-toggle' + (sel?' on':'') + '" type="button" data-tagtoggle="' + esc(c) + '">' + esc(c) + '</button>';
+    });
+    row.innerHTML = html;
+  } else {
+    var tags = (p.tags||[]).filter(function(c){ return cats.indexOf(c) >= 0; });
+    row.innerHTML = tags.map(function(c){ return '<span class="tag-pill">' + esc(c) + '</span>'; }).join("");
+  }
+}
+function refreshTagRows(){
+  state.pieces.forEach(function(p){ var el = built[p.id]; if(el) renderTagRow(el, p); });
+}
+function addCategory(){
+  var inp = document.getElementById("cat-input"); if(!inp) return;
+  var name = (inp.value || "").replace(/\s+/g, " ").trim();
+  if(!name) return;
+  if(state.categories.indexOf(name) >= 0){ inp.value = ""; return; }
+  state.categories.push(name); save();
+  renderCatManager(); renderFilters(); refreshTagRows();
+  var ni = document.getElementById("cat-input"); if(ni) ni.focus();
+}
+function removeCategory(name){
+  var i = state.categories.indexOf(name); if(i < 0) return;
+  state.categories.splice(i, 1);
+  state.pieces.forEach(function(p){ if(p.tags){ var j = p.tags.indexOf(name); if(j >= 0) p.tags.splice(j, 1); } });
+  if(activeFilter === name) activeFilter = null;
+  save(); renderCatManager(); renderFilters(); renderWork();
+}
+function commitRename(nm){
+  var oldName = nm.getAttribute("data-cat");
+  var newName = (nm.textContent || "").replace(/\s+/g, " ").trim();
+  if(!oldName) return;
+  if(!newName || newName === oldName || state.categories.indexOf(newName) >= 0){ nm.textContent = oldName; return; }
+  var i = state.categories.indexOf(oldName); if(i >= 0) state.categories[i] = newName;
+  state.pieces.forEach(function(p){ if(p.tags){ var j = p.tags.indexOf(oldName); if(j >= 0) p.tags[j] = newName; } });
+  if(activeFilter === oldName) activeFilter = newName;
+  save(); renderCatManager(); renderFilters(); refreshTagRows();
 }
 
 function render(){ renderHeader(); renderWork(); applyMode(); }
@@ -594,7 +730,7 @@ function render(){ renderHeader(); renderWork(); applyMode(); }
 /* ---------------- editing ---------------- */
 document.addEventListener("input", function(e){
   var el = e.target.closest("[data-field]");
-  if(!el || !editMode || state.published) return;
+  if(!el || !editMode || !editable) return;
   var name = el.dataset.field;
   var host = el.closest("[data-id]");
   var val = el.textContent.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
@@ -677,10 +813,52 @@ document.getElementById("mode-btn").onclick = function(){
   applyMode();
 };
 
+/* filter bar — works for everyone, both modes */
+document.getElementById("filters").addEventListener("click", function(e){
+  var b = e.target.closest("[data-filter]"); if(!b) return;
+  var f = b.getAttribute("data-filter");
+  activeFilter = f ? f : null;
+  renderWork();
+});
+
+/* category manager — add / remove / rename (edit mode) */
+(function(){
+  var cm = document.getElementById("cat-manager");
+  cm.addEventListener("click", function(e){
+    if(e.target.closest("#cat-add-btn")){ addCategory(); return; }
+    var del = e.target.closest("[data-delcat]");
+    if(del) removeCategory(del.getAttribute("data-delcat"));
+  });
+  cm.addEventListener("keydown", function(e){
+    if(e.target.id === "cat-input" && e.key === "Enter"){ e.preventDefault(); addCategory(); return; }
+    if(e.target.classList && e.target.classList.contains("cm-name")){
+      if(e.key === "Enter"){ e.preventDefault(); e.target.blur(); }
+      else if(e.key === "Escape"){ e.target.textContent = e.target.getAttribute("data-cat"); e.target.blur(); }
+    }
+  });
+  cm.addEventListener("blur", function(e){
+    var nm = e.target.closest && e.target.closest(".cm-name");
+    if(nm) commitRename(nm);
+  }, true);
+})();
+
+/* per-reel tag toggles (edit mode) */
+document.getElementById("work").addEventListener("click", function(e){
+  var tg = e.target.closest("[data-tagtoggle]"); if(!tg) return;
+  if(!(editMode && editable)) return;
+  var host = tg.closest("[data-id]"); if(!host) return;
+  var p = byId(host.dataset.id); if(!p) return;
+  if(!p.tags) p.tags = [];
+  var c = tg.getAttribute("data-tagtoggle");
+  var k = p.tags.indexOf(c);
+  if(k >= 0) p.tags.splice(k, 1); else p.tags.push(c);
+  save(); renderTagRow(host, p); renderFilters();
+});
+
 /* ---------------- export a finished, uneditable copy ---------------- */
 var STATE_RE = /<script type="application\/json" id="pf-state">[\s\S]*?<\/script>/;
 document.getElementById("export-btn").onclick = function(){
-  var payload = {v:1, published:true, header:state.header, pieces:state.pieces};
+  var payload = {v:1, published:true, header:state.header, pieces:state.pieces, categories:state.categories};
   var json = JSON.stringify(payload).replace(/</g, "\\u003c");
   var doc = PRISTINE.replace(STATE_RE, function(){
     return '<script type="application/json" id="pf-state">' + json + '<\/script>';
@@ -754,7 +932,8 @@ function bootPoll(){
 
 /* ---------------- go ---------------- */
 render();
-if(state.published) editMode = false;
+editMode = editable && EDIT_PARAM;   /* ?edit opens straight into edit mode */
+if(editMode) applyMode();
 document.getElementById("boot-name").textContent = state.header.name || "Selected work";
 setTimeout(bootPoll, 400);   /* a floor, so a warm cache doesn't just flash */
 window.addEventListener("load", processEmbeds);
