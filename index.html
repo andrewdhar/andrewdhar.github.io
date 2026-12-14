@@ -141,19 +141,35 @@ body.editing .contact{display:flex}
 .piece.reveal{animation:reveal .45s cubic-bezier(.2,.7,.2,1) both}
 
 .stage{position:relative;min-width:0}
-.stage blockquote.ig-pending{display:none}
-.stage blockquote.instagram-media{
-  margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;
-  border-radius:12px!important;
-}
-/* embed.js writes an inline width on the iframe (and clamps it to 326–658px),
-   which leaves it floating in the middle of a half-page column — override it */
+/* Instagram's embed page, in a clean rounded card; its height comes from the
+   size the page reports (set inline by the script) */
 .stage iframe{
-  width:100%!important;min-width:0!important;max-width:100%!important;
-  /* drop Instagram's own grey border and bottom gap for a cleaner card */
+  display:block;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:400px;background:#fff;
   border:0!important;margin:0!important;border-radius:14px!important;
   box-shadow:0 0 0 1px var(--rule),0 16px 36px -24px rgba(10,14,22,.55)!important;
 }
+/* until it has reported its real height, keep it laid out (so it loads and
+   measures) but invisible behind the placeholder */
+.stage:not(.ready) iframe{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
+
+/* self-hosted video: our own player, sized to the video's real shape */
+.stage.self{
+  aspect-ratio:var(--ar,16/9);border-radius:14px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px var(--rule),0 16px 36px -24px rgba(10,14,22,.55);
+}
+.stage.self video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.vid-play{
+  position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:999px;border:0;padding:0;
+  display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:rgba(12,14,18,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.22);transition:transform .2s,background .2s,opacity .2s;
+}
+.vid-play:hover{transform:scale(1.07);background:rgba(12,14,18,.72)}
+.vid-play svg{width:28px;height:28px;margin-left:3px}
+.stage.self.playing .vid-play{opacity:0;pointer-events:none}
+.stage.self .fallback{position:absolute;inset:0;aspect-ratio:auto;border:0;border-radius:0}
+.stage.self.failed .vid-play{display:none}
 .loading{
   aspect-ratio:1/1.03;border-radius:12px;background:var(--surface);
   border:1px solid var(--rule);display:grid;place-items:center;
@@ -467,7 +483,7 @@ body:not(.published) .to-top{bottom:84px}   /* clear the Edit / Export toolbar *
 @media (max-width:880px){.to-top{right:14px;bottom:14px}body:not(.published) .to-top{bottom:74px}}
 </style>
 
-<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456","about":"I’m a UC San Diego student who shoots and edits short-form video — weekly vlogs, fast-paced comic edits, and cinematic pieces cut to music.","resume":"","skills":"Shooting, Editing, Sound design, Color grading, Adobe After Effects, Lumix S5II, DJI Osmo Pocket 4"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"],"featured":true},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"]},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recent trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"],"featured":true},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[],"featured":true},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
+<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"340","views":"46,875","likes":"1,456","about":"I’m a UC San Diego student who shoots and edits short-form video — weekly vlogs, fast-paced comic edits, and cinematic pieces cut to music.","resume":"","skills":"Shooting, Editing, Sound design, Color grading, Adobe After Effects, Lumix S5II, DJI Osmo Pocket 4"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"],"featured":true},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"],"video":"media/DdUTizcGn04.mp4","poster":"media/DdUTizcGn04.jpg","aspect":"1080/720"},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recent trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"],"featured":true},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[],"featured":true},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
 
 </head><body><div id="boot">
   <div>
@@ -569,7 +585,6 @@ body:not(.published) .to-top{bottom:84px}   /* clear the Edit / Export toolbar *
   <button class="tbtn" id="export-btn" type="button">Export page</button>
 </div>
 
-<script async="" src="https://www.instagram.com/embed.js"></script>
 <script>
 var PRISTINE = document.documentElement.outerHTML;
 
@@ -699,16 +714,26 @@ function buildPiece(p){
   el.dataset.id = p.id;
 
   var link = permalink(p);
-  /* the blockquote stays "ig-pending" until the reel nears the screen, so
-     Instagram's embed.js leaves it alone until then */
+  var fallback = '<div class="fallback"><p>This reel couldn’t load in the page. It may be from a private account, ' +
+    'or the post was removed.</p><a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram</a></div>';
+  var stage;
+  if(p.video){
+    /* a self-hosted copy plays in our own player — no Instagram layout to break */
+    var ar = /^\d+\s*\/\s*\d+$/.test(p.aspect || "") ? p.aspect : "16/9";
+    stage =
+      '<div class="stage self ready" style="--ar:' + esc(ar) + '">' +
+        '<video class="vid" preload="none" playsinline controlslist="nodownload"' +
+          (p.poster ? ' poster="' + esc(p.poster) + '"' : '') + ' src="' + esc(p.video) + '"></video>' +
+        '<button class="vid-play" type="button" aria-label="Play ' + esc(p.title || "video") + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' +
+        '</button>' + fallback +
+      '</div>';
+  } else {
+    /* the Instagram iframe is created when the reel nears the screen (activateStage) */
+    stage = '<div class="stage"><div class="loading">Loading from Instagram…</div>' + fallback + '</div>';
+  }
   el.innerHTML =
-    '<div class="stage">' +
-      '<div class="loading">Loading from Instagram…</div>' +
-      '<blockquote class="ig-pending" data-instgrm-version="14" ' +
-        'data-instgrm-permalink="' + esc(link) + '?utm_source=ig_embed"></blockquote>' +
-      '<div class="fallback"><p>This reel couldn’t load in the page. It may be from a private account, ' +
-        'or the post was removed.</p><a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram</a></div>' +
-    '</div>' +
+    stage +
     '<div class="meta">' +
       '<p class="feat-badge" data-featbadge hidden>&#9733; Featured</p>' +
       '<p class="role" data-field="role" data-single data-ph="Directed · Shot · Edited"></p>' +
@@ -780,9 +805,27 @@ var embedIO = null;
 function activateStage(stage){
   if(stage._active) return;
   stage._active = true;
-  var bq = stage.querySelector("blockquote.ig-pending");
-  if(bq) bq.className = "instagram-media";
-  if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+  if(stage.classList.contains("self")) return;          /* our own <video>: nothing to load yet */
+  var host = stage.closest("[data-id]"), p = host && byId(host.dataset.id);
+  if(!p) return;
+  /* We build Instagram's iframe ourselves instead of loading its embed.js, so
+     it can be "credentialless": loaded without the visitor's Instagram cookies.
+     Logged-in viewers otherwise get a different version of the embed page whose
+     frame and player sizes can disagree (video cut off, "View more on Instagram"
+     across it). This way every visitor gets the logged-out version, which is
+     consistent for every reel on this page. Browsers without the attribute load
+     it normally — and Safari/Firefox don't share Instagram cookies with embeds anyway. */
+  var f = document.createElement("iframe");
+  f.setAttribute("credentialless", "");
+  try{ f.credentialless = true; }catch(e){}
+  f.setAttribute("scrolling", "no");
+  f.setAttribute("allowfullscreen", "");
+  f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+  f.title = "Instagram reel" + (p.title ? ": " + p.title : "");
+  var w = stage.getBoundingClientRect().width || 400;
+  f.src = "https://www.instagram.com/" + p.kind + "/" + p.code + "/embed/?cr=1&v=14&wp=" +
+          Math.min(1440, Math.round(w * (window.devicePixelRatio || 1)));
+  stage.insertBefore(f, stage.querySelector(".fallback"));
   watchStage(stage);
 }
 function observeEmbeds(){
@@ -801,15 +844,14 @@ function observeEmbeds(){
     else activateStage(stage);
   });
 }
-/* embed.js loads async and can arrive after some reels were activated */
-function processEmbeds(){
-  if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-}
-/* a stage is "ready" once Instagram's iframe renders at a real size; the real
-   failure mode is an iframe that loads blank (stays tiny), not a missing one */
+/* a stage is "ready" once Instagram's page has reported its real height (the
+   message listener below records it) — until then the iframe stays hidden
+   behind the placeholder, so it never shows at a guessed size. The real failure
+   mode is an embed that loads blank and never reports, not a missing one. */
 function stageSized(stage){
+  if(stage.classList.contains("self")) return true;
   var f = stage.querySelector("iframe");
-  return !!f && f.getBoundingClientRect().height >= 200;
+  return !!f && f._fitH >= 150;
 }
 function markReady(stage){
   stage.classList.add("ready"); stage.classList.remove("failed");
@@ -867,9 +909,8 @@ function watchStage(stage){
     if(f && ro) ro.observe(f);   /* start watching the iframe's size once it exists */
     settle();
   });
-  /* childList: catch the iframe replacing the blockquote; attributes: catch
-     Instagram writing the iframe's height/style as it sizes (covers browsers
-     without ResizeObserver) */
+  /* attributes: the message listener writes the iframe's height as Instagram
+     reports it — that's the moment the reel is ready */
   mo.observe(stage, {childList:true, subtree:true, attributes:true, attributeFilter:["style","height","width"]});
   if(window.ResizeObserver){
     ro = new ResizeObserver(function(){ settle(); });
@@ -1008,6 +1049,7 @@ function applyFilter(animate){
     var up = el.querySelector('[data-move="up"]'), dn = el.querySelector('[data-move="down"]');
     if(up) up.disabled = neighborIndex(i, -1) < 0;
     if(dn) dn.disabled = neighborIndex(i, 1) < 0;
+    if(!show){ var vid = el.querySelector("video"); if(vid && !vid.paused) vid.pause(); }
   });
   var nm = document.getElementById("no-match");
   if(nm){
@@ -1418,6 +1460,30 @@ function bootPoll(){
   }
 })();
 
+/* ---------------- self-hosted video ---------------- */
+/* big play button over the cover; native controls take over once it starts */
+document.getElementById("work").addEventListener("click", function(e){
+  var b = e.target.closest(".vid-play"); if(!b) return;
+  var v = b.closest(".stage").querySelector("video"); if(!v) return;
+  v.controls = true;
+  var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+});
+/* one video at a time; the play button comes back when one ends */
+document.addEventListener("play", function(e){
+  var v = e.target; if(!v || v.tagName !== "VIDEO") return;
+  var st = v.closest(".stage"); if(st) st.classList.add("playing");
+  [].forEach.call(document.querySelectorAll("#work video"), function(o){ if(o !== v && !o.paused) o.pause(); });
+}, true);
+document.addEventListener("ended", function(e){
+  var v = e.target; if(!v || v.tagName !== "VIDEO") return;
+  var st = v.closest(".stage"); if(st) st.classList.remove("playing");
+}, true);
+/* a missing file shows the "Watch on Instagram" fallback instead of a dead player */
+document.addEventListener("error", function(e){
+  var v = e.target; if(!v || v.tagName !== "VIDEO") return;
+  var st = v.closest(".stage"); if(st){ st.classList.remove("ready", "playing"); st.classList.add("failed"); }
+}, true);
+
 /* ---------------- layout: grid / list ---------------- */
 /* Grid lets someone skim every reel in a few screens; list gives each one room
    beside its write-up. The visitor's choice is remembered on their device. */
@@ -1473,5 +1539,4 @@ if(draftSetAside){
   }catch(e){}
 }
 setTimeout(bootPoll, 400);   /* a floor, so a warm cache doesn't just flash */
-window.addEventListener("load", processEmbeds);
 </script></body></html>
