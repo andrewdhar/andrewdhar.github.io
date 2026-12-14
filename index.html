@@ -1,6 +1,13 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Selected Work</title>
+<html lang="en"><head><meta charset="utf-8"><title>Andrew Dharmawan — Selected Work</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Videographer + Digital Content Creator | just for fun and nothing too professional yet · San Diego · @andn.mov">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrew Dharmawan — Selected Work">
+<meta property="og:description" content="Videographer + Digital Content Creator | just for fun and nothing too professional yet · San Diego · @andn.mov">
+<meta property="og:url" content="https://andn.mov/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://andn.mov/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
@@ -106,9 +113,13 @@ body.published .stats div:has(dd:empty){display:none}
   /* half-and-half: a tall reel dwarfs the copy, so sit the text at its middle */
   align-items:center;padding:72px 0;border-top:1px solid var(--rule-2);
 }
-.piece:first-child{border-top:0;padding-top:34px}
+.piece.is-first{border-top:0;padding-top:34px}
+.piece[hidden]{display:none}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.piece.reveal{animation:reveal .45s cubic-bezier(.2,.7,.2,1) both}
 
 .stage{position:relative;min-width:0}
+.stage blockquote.ig-pending{display:none}
 .stage blockquote.instagram-media{
   margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;
   border-radius:12px!important;
@@ -120,14 +131,14 @@ body.published .stats div:has(dd:empty){display:none}
   border-radius:12px!important;
 }
 .loading{
-  aspect-ratio:9/16;border-radius:12px;background:var(--surface);
+  aspect-ratio:1/1.03;border-radius:12px;background:var(--surface);
   border:1px solid var(--rule);display:grid;place-items:center;
   font-size:13px;color:var(--faint);letter-spacing:.04em;
 }
 .stage.ready .loading{display:none}
 
 .fallback{
-  display:none;aspect-ratio:9/16;border-radius:12px;background:var(--surface);
+  display:none;aspect-ratio:1/1.03;border-radius:12px;background:var(--surface);
   border:1px solid var(--rule);padding:32px;flex-direction:column;
   justify-content:flex-end;gap:14px;
 }
@@ -172,7 +183,7 @@ body.published .stats div:has(dd:empty){display:none}
   cursor:text;
 }
 [data-field][contenteditable="true"]:hover{background:var(--accent-soft)}
-[data-field][contenteditable="true"]:focus{background:var(--accent-soft);box-shadow:0 0 0 1px #C3CFE0}
+[data-field][contenteditable="true"]:focus{background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
 [data-field]:empty::before{content:attr(data-ph);color:var(--faint);font-style:normal}
 body.published [data-field]:empty{display:none}
 
@@ -188,7 +199,7 @@ body.editing .ctl{display:flex}
 .mini:disabled:hover{border-color:var(--rule);color:var(--ink-2)}
 
 /* ---------- add + toolbar ---------- */
-.addbar{display:none;gap:12px;margin-top:56px;padding-top:32px;border-top:1px solid var(--rule-2)}
+.addbar{display:none;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule-2)}
 body.editing .addbar{display:flex;flex-wrap:wrap}
 .addbar input{
   flex:1 1 320px;min-width:0;background:var(--surface);border:1px solid var(--rule);
@@ -200,12 +211,12 @@ body.editing .addbar{display:flex;flex-wrap:wrap}
   background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:9px;
   padding:13px 24px;font-size:15px;font-weight:500;cursor:pointer;
 }
-.hint{margin:14px 0 0;font-size:13.5px;color:var(--muted);display:none}
+.hint{margin:10px 0 0;font-size:13.5px;color:var(--muted);display:none}
 body.editing .hint{display:block}
 
 .toolbar{
   position:fixed;right:22px;bottom:22px;z-index:50;display:flex;gap:8px;align-items:center;
-  background:var(--glass);backdrop-filter:blur(10px);
+  background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid var(--rule);border-radius:999px;padding:7px 8px;
   box-shadow:0 6px 24px -10px rgba(20,25,40,.28);
 }
@@ -309,7 +320,7 @@ body{transition:background .35s ease, color .35s ease}
 .theme-toggle{
   position:fixed;top:20px;right:20px;z-index:60;
   display:grid;place-items:center;width:42px;height:42px;padding:0;
-  border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);
+  border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid var(--rule);color:var(--ink-2);cursor:pointer;
   box-shadow:0 4px 14px -8px rgba(20,25,40,.35);
   transition:background .2s,border-color .2s,color .2s,transform .18s,box-shadow .2s;
@@ -333,13 +344,25 @@ body{transition:background .35s ease, color .35s ease}
 @media (max-width:880px){.theme-toggle{top:14px;right:14px;width:40px;height:40px}}
 
 /* ---------- category filters ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin:32px 0 0}
+.filters-sentinel{height:1px;margin-top:27px}
+/* sticks to the top while you scroll the work; one swipeable row on phones */
+.filters{
+  position:sticky;top:0;z-index:40;
+  display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;
+  margin:0 -32px;padding:12px 76px 12px 32px;
+  background:var(--paper);box-shadow:0 1px 0 transparent;
+  transition:box-shadow .2s,background .35s;
+}
+.filters::-webkit-scrollbar{display:none}
+.filters.stuck{box-shadow:0 1px 0 var(--rule)}
 .filters:empty{display:none}
 .chip{
   background:var(--surface);border:1px solid var(--rule);color:var(--ink-2);
   border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:500;
+  flex:0 0 auto;white-space:nowrap;
   cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s;
 }
+.chip-n{margin-left:7px;font-size:11.5px;opacity:.55;font-variant-numeric:tabular-nums}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip.on{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
 .chip:active{transform:scale(.96)}
@@ -356,6 +379,9 @@ body.editing .cat-manager{display:flex}
 .cm-name:focus{color:var(--accent)}
 .cm-del{background:none;border:0;color:var(--faint);cursor:pointer;font-size:17px;line-height:1;padding:0 7px;border-radius:999px}
 .cm-del:hover{color:#C2453F}
+.cm-move{background:none;border:0;color:var(--faint);cursor:pointer;font-size:17px;line-height:1;padding:0 5px 0 0;margin-left:-6px}
+.cm-move:hover{color:var(--accent)}
+.cm-count{font-size:11px;color:var(--faint);margin-left:7px;font-variant-numeric:tabular-nums}
 .cm-add{display:inline-flex;gap:6px}
 .cm-add input{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:13px;min-width:0;width:150px;color:inherit}
 .cm-add input:focus{outline:none;border-color:var(--accent)}
@@ -372,9 +398,22 @@ body.editing .cat-manager{display:flex}
 .tag-toggle.on{background:var(--accent-soft);border-style:solid;border-color:var(--accent);color:var(--accent);font-weight:500}
 .tag-pill{display:inline-block;background:var(--accent-soft);border:1px solid var(--rule-2);
   color:var(--muted);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:500}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:22px;bottom:22px;z-index:70;max-width:min(420px,calc(100vw - 44px));
+  background:var(--btn-bg);color:var(--btn-fg);border-radius:12px;padding:12px 16px;
+  font-size:13.5px;line-height:1.45;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;
+}
+.toast.show{opacity:1;transform:none}
+@media (max-width:880px){
+  .filters{margin:0 -22px;padding:10px 64px 10px 22px}
+  .toast{left:14px;right:14px;bottom:76px;max-width:none}
+}
 </style>
 
-<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"]},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"]},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recet trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"]},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[]},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
+<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"]},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"]},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recent trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"]},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[]},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
 
 </head><body><div id="boot">
   <div>
@@ -424,23 +463,27 @@ body.editing .cat-manager{display:flex}
     <p class="section-label">Selected work</p>
   </header>
 
+  <div class="filters-sentinel" id="filters-sentinel" aria-hidden="true"></div>
   <nav class="filters" id="filters" aria-label="Filter work by category"></nav>
   <div class="cat-manager" id="cat-manager"></div>
 
-  <main class="work" id="work"></main>
-
   <div class="addbar">
     <input id="url-input" type="url" placeholder="Paste an Instagram reel link…" autocomplete="off">
-    <button id="add-btn">Add reel</button>
+    <button id="add-btn" type="button">Add reel</button>
   </div>
-  <p class="hint">Open a reel on instagram.com, copy the link from the address bar or the Share menu, and paste it here. The post has to be on a public account to embed.</p>
+  <p class="hint">Open a reel on instagram.com, copy the link from the address bar or the Share menu, and paste it here. New reels go to the top. The post has to be on a public account to embed.</p>
+
+  <main class="work" id="work"></main>
+  <p class="no-match" id="no-match" hidden></p>
 
   <footer class="foot" id="foot"></footer>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <div class="toolbar">
-  <button class="tbtn" id="mode-btn">Edit</button>
-  <button class="tbtn" id="export-btn">Export page</button>
+  <button class="tbtn" id="mode-btn" type="button">Edit</button>
+  <button class="tbtn" id="export-btn" type="button">Export page</button>
 </div>
 
 <script async="" src="https://www.instagram.com/embed.js"></script>
@@ -456,6 +499,20 @@ var HEADER_DEFAULTS = {
   followers: "", views: "", likes: ""
 };
 var EDIT_PARAM = /[?&]edit\b/.test(location.search);
+var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+/* A draft remembers which published version it was started from, so a newer
+   publish (say, reels added straight in the repo) can never be silently
+   replaced by an older draft still sitting in this browser. */
+function hashStr(s){
+  var h = 5381;
+  for(var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+var SEED_TEXT = (document.getElementById("pf-state") || {}).textContent || "";
+var BASE = hashStr(SEED_TEXT);
+var draftSetAside = false;
+
 var state = load();
 /* editing is allowed on an unpublished draft, or on the published page when
    ?edit is in the URL (so you can customize the live site; visitors can't) */
@@ -465,11 +522,25 @@ var activeFilter = null;
 var built = {};       /* id -> piece element, so embeds are never rebuilt */
 
 function readSeed(){
-  try{ return JSON.parse(document.getElementById("pf-state").textContent); }catch(e){ return null; }
+  try{ return JSON.parse(SEED_TEXT); }catch(e){ return null; }
+}
+function sameContent(a, b){
+  function pick(x){ return JSON.stringify({h: x.header || {}, p: x.pieces || [], c: x.categories || []}); }
+  try{ return pick(a) === pick(b); }catch(e){ return false; }
 }
 function load(){
   var seed = readSeed() || {}, local = null;
   try{ local = JSON.parse(localStorage.getItem(LS) || "null"); }catch(e){}
+  if(local && seed.published && EDIT_PARAM && local.base !== BASE){
+    /* the page was republished since this draft began: edit the live version,
+       and keep the old draft aside rather than throwing it away */
+    if(!sameContent(local, seed)){
+      try{ localStorage.setItem(LS + ".previous", JSON.stringify(local)); }catch(e){}
+      draftSetAside = true;
+    }
+    try{ localStorage.removeItem(LS); }catch(e){}
+    local = null;
+  }
   /* a page exported as published always wins: it is the finished artifact —
      unless ?edit is in the URL, then load the local working copy to edit */
   var src = (seed.published && !EDIT_PARAM) ? seed : (local || seed);
@@ -479,7 +550,7 @@ function load(){
   /* nothing added locally yet? fall back to whatever shipped in the file */
   if(!pieces.length && seed.pieces && seed.pieces.length) pieces = seed.pieces.slice();
   pieces = pieces.map(function(p){
-    var q = {}; for(var k in p) q[k] = p[k];
+    var q = {}; for(var key in p) q[key] = p[key];
     q.tags = Array.isArray(p.tags) ? p.tags.slice() : [];
     return q;
   });
@@ -491,7 +562,10 @@ function save(){
   if(!editable) return;
   clearTimeout(t);
   t = setTimeout(function(){
-    try{ localStorage.setItem(LS, JSON.stringify({v:1, header:state.header, pieces:state.pieces, categories:state.categories})); }catch(e){}
+    try{
+      localStorage.setItem(LS, JSON.stringify({v:1, base:BASE, header:state.header,
+        pieces:state.pieces, categories:state.categories}));
+    }catch(e){}
   }, 200);
 }
 
@@ -510,6 +584,29 @@ function parseIG(u){
   return {kind: m[1].toLowerCase() === "reels" ? "reel" : m[1].toLowerCase(), code: m[2]};
 }
 function permalink(p){ return "https://www.instagram.com/" + p.kind + "/" + p.code + "/"; }
+/* "Lyric / music" -> "lyric-music", for shareable #links */
+function slug(s){
+  return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function countFor(c){
+  var n = 0;
+  state.pieces.forEach(function(p){ if(p.tags && p.tags.indexOf(c) >= 0) n++; });
+  return n;
+}
+function editing(){ return editMode && editable; }
+var toastT = null;
+function toast(msg, ms){
+  var el = document.getElementById("toast"); if(!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+  void el.offsetWidth;                 /* let it lay out hidden first, so it fades in */
+  el.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){
+    el.classList.remove("show");
+    setTimeout(function(){ el.hidden = true; }, 350);
+  }, ms || 6000);
+}
 
 /* ---------------- build one piece ---------------- */
 function buildPiece(p){
@@ -518,10 +615,12 @@ function buildPiece(p){
   el.dataset.id = p.id;
 
   var link = permalink(p);
+  /* the blockquote stays "ig-pending" until the reel nears the screen, so
+     Instagram's embed.js leaves it alone until then */
   el.innerHTML =
     '<div class="stage">' +
       '<div class="loading">Loading from Instagram…</div>' +
-      '<blockquote class="instagram-media" data-instgrm-version="14" ' +
+      '<blockquote class="ig-pending" data-instgrm-version="14" ' +
         'data-instgrm-permalink="' + esc(link) + '?utm_source=ig_embed"></blockquote>' +
       '<div class="fallback"><p>This reel couldn’t load in the page. It may be from a private account, ' +
         'or the post was removed.</p><a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram</a></div>' +
@@ -534,9 +633,9 @@ function buildPiece(p){
       '<a class="permalink" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>' +
       '<div class="tagrow" data-tagrow></div>' +
       '<div class="ctl">' +
-        '<button class="mini" data-move="up">Move up</button>' +
-        '<button class="mini" data-move="down">Move down</button>' +
-        '<button class="mini danger" data-remove="1">Remove</button>' +
+        '<button class="mini" type="button" data-move="up">Move up</button>' +
+        '<button class="mini" type="button" data-move="down">Move down</button>' +
+        '<button class="mini danger" type="button" data-remove="1">Remove</button>' +
       '</div>' +
     '</div>';
 
@@ -552,6 +651,13 @@ function setField(scope, name, val){
 }
 
 /* ---------------- render ---------------- */
+/* moveBefore (Chrome 133+) moves a node without reloading the iframe inside it */
+function placeBefore(parent, el, ref){
+  if(parent.moveBefore && el.parentNode === parent){
+    try{ parent.moveBefore(el, ref); return; }catch(e){}
+  }
+  parent.insertBefore(el, ref);
+}
 function renderWork(){
   var work = document.getElementById("work");
 
@@ -566,33 +672,52 @@ function renderWork(){
     return;
   }
 
-  var shown = state.pieces.filter(matchesFilter);
-  var frag = document.createDocumentFragment();
-  shown.forEach(function(p){
-    if(!built[p.id]) built[p.id] = buildPiece(p);
-    renderTagRow(built[p.id], p);
-    frag.appendChild(built[p.id]);          /* reuse keeps loaded embeds alive */
+  /* drop the empty-state ghost and any reel that was removed */
+  [].slice.call(work.children).forEach(function(n){
+    if(!n.classList.contains("piece") || !byId(n.dataset.id)) work.removeChild(n);
   });
-  work.innerHTML = "";
-  if(shown.length) work.appendChild(frag);
-  else work.innerHTML = '<p class="no-match">No reels tagged “' + esc(activeFilter || "") + '” yet.</p>';
-
-  state.pieces.forEach(function(p, i){
-    var el = built[p.id]; if(!el) return;
-    var up = el.querySelector('[data-move="up"]'), dn = el.querySelector('[data-move="down"]');
-    if(up) up.disabled = (i === 0);
-    if(dn) dn.disabled = (i === state.pieces.length - 1);
+  /* Put the reels in order, moving only the ones that are out of place —
+     moving an iframe reloads it, so reordering one reel mustn't reload them all. */
+  var cursor = work.firstElementChild;
+  state.pieces.forEach(function(p){
+    var el = built[p.id] || (built[p.id] = buildPiece(p));
+    if(el === cursor) cursor = cursor.nextElementSibling;
+    else placeBefore(work, el, cursor);
   });
-
-  processEmbeds();
-  applyMode();
+  observeEmbeds();
 }
 
+/* ---------------- embeds ---------------- */
+/* A dozen-plus live Instagram players is a heavy first load, so each reel's
+   embed is only created once it comes within a screen or two of view. */
+var embedIO = null;
+function activateStage(stage){
+  if(stage._active) return;
+  stage._active = true;
+  var bq = stage.querySelector("blockquote.ig-pending");
+  if(bq) bq.className = "instagram-media";
+  if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+  watchStage(stage);
+}
+function observeEmbeds(){
+  if(!embedIO && window.IntersectionObserver){
+    embedIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ embedIO.unobserve(en.target); activateStage(en.target); }
+      });
+    }, {rootMargin: "1200px 0px"});
+  }
+  state.pieces.forEach(function(p){
+    var el = built[p.id]; if(!el) return;
+    var stage = el.querySelector(".stage");
+    if(stage._active || stage._observed) return;
+    if(embedIO){ stage._observed = true; embedIO.observe(stage); }
+    else activateStage(stage);
+  });
+}
+/* embed.js loads async and can arrive after some reels were activated */
 function processEmbeds(){
   if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-  state.pieces.forEach(function(p){
-    var el = built[p.id]; if(el) watchStage(el.querySelector(".stage"));
-  });
 }
 /* a stage is "ready" once Instagram's iframe renders at a real size; the real
    failure mode is an iframe that loads blank (stays tiny), not a missing one */
@@ -639,7 +764,7 @@ function renderHeader(){
 }
 
 function applyMode(){
-  var on = editMode && editable;
+  var on = editing();
   document.body.classList.toggle("editing", on);
   document.body.classList.toggle("published", state.published && !editable);
   document.querySelectorAll("[data-field]").forEach(function(el){
@@ -648,46 +773,145 @@ function applyMode(){
   var btn = document.getElementById("mode-btn");
   btn.textContent = on ? "Done" : "Edit";
   btn.classList.toggle("on", on);
-  renderFilters();
   renderCatManager();
   refreshTagRows();
+  applyFilter(false);
 }
 
-/* ---------------- categories & tags ---------------- */
+function render(){ renderHeader(); renderWork(); applyMode(); }
+
+/* ---------------- categories, tags & filtering ---------------- */
 function matchesFilter(p){
   return !activeFilter || (p.tags && p.tags.indexOf(activeFilter) >= 0);
 }
+/* visitors never get a chip that leads to an empty page */
+function visibleCategories(){
+  var cats = state.categories || [];
+  return editing() ? cats.slice() : cats.filter(function(c){ return countFor(c) > 0; });
+}
+function syncHash(){
+  try{
+    history.replaceState(null, "", location.pathname + location.search + (activeFilter ? "#" + slug(activeFilter) : ""));
+  }catch(e){}
+}
+/* andn.mov/#cinematic opens with that category already picked */
+function filterFromHash(){
+  var h = (location.hash || "").replace(/^#/, "");
+  try{ h = decodeURIComponent(h); }catch(e){}
+  if(!h) return null;
+  var cats = visibleCategories();
+  for(var i = 0; i < cats.length; i++) if(slug(cats[i]) === slug(h)) return cats[i];
+  return null;
+}
+function setFilter(f){
+  activeFilter = f || null;
+  syncHash();
+  applyFilter(true);
+  scrollToWorkIfStuck();
+}
+/* nearest reel in direction dir that the current filter shows, or -1 */
+function neighborIndex(i, dir){
+  for(var j = i + dir; j >= 0 && j < state.pieces.length; j += dir){
+    if(matchesFilter(state.pieces[j])) return j;
+  }
+  return -1;
+}
+/* Show and hide reels in place. Hiding keeps each loaded embed alive, where
+   taking it out of the page would make Instagram reload it on the way back. */
+function applyFilter(animate){
+  if(activeFilter && visibleCategories().indexOf(activeFilter) < 0){ activeFilter = null; syncHash(); }
+  var any = false, first = true;
+  state.pieces.forEach(function(p, i){
+    var el = built[p.id]; if(!el) return;
+    var show = matchesFilter(p), wasShown = !el.hidden;
+    el.hidden = !show;
+    el.classList.toggle("is-first", show && first);
+    if(show){
+      first = false; any = true;
+      if(animate && !wasShown && !REDUCED_MOTION){
+        el.classList.remove("reveal"); void el.offsetWidth; el.classList.add("reveal");
+      }
+    }
+    var up = el.querySelector('[data-move="up"]'), dn = el.querySelector('[data-move="down"]');
+    if(up) up.disabled = neighborIndex(i, -1) < 0;
+    if(dn) dn.disabled = neighborIndex(i, 1) < 0;
+  });
+  var nm = document.getElementById("no-match");
+  if(nm){
+    nm.hidden = any || !state.pieces.length;
+    nm.textContent = any ? "" : "No reels tagged “" + (activeFilter || "") + "” yet.";
+  }
+  renderFilters();
+}
+function chipHTML(value, label, n){
+  var on = activeFilter === value;
+  return '<button class="chip' + (on ? ' on' : '') + '" type="button" aria-pressed="' + on + '" data-filter="' +
+    (value === null ? '' : esc(value)) + '">' + esc(label) +
+    '<span class="chip-n" aria-hidden="true">' + n + '</span></button>';
+}
 function renderFilters(){
   var el = document.getElementById("filters"); if(!el) return;
-  var cats = state.categories || [];
-  if(activeFilter && cats.indexOf(activeFilter) < 0) activeFilter = null;
+  var ae = document.activeElement;
+  var refocus = (ae && el.contains(ae)) ? ae.getAttribute("data-filter") : null;
+  var cats = visibleCategories();
   if(!cats.length){ el.innerHTML = ""; return; }
-  var html = '<button class="chip' + (activeFilter===null?' on':'') + '" type="button" data-filter="">All</button>';
-  cats.forEach(function(c){
-    html += '<button class="chip' + (activeFilter===c?' on':'') + '" type="button" data-filter="' + esc(c) + '">' + esc(c) + '</button>';
-  });
+  var html = chipHTML(null, "All", state.pieces.length);
+  cats.forEach(function(c){ html += chipHTML(c, c, countFor(c)); });
   el.innerHTML = html;
+  /* keep keyboard focus on the chip you were on */
+  if(refocus !== null){
+    var b = [].filter.call(el.querySelectorAll("[data-filter]"), function(x){ return x.getAttribute("data-filter") === refocus; })[0];
+    if(b) b.focus();
+  }
 }
+/* after switching category from far down the page, bring the list's top up
+   under the bar instead of leaving you mid-way through a shorter list */
+function scrollToWorkIfStuck(){
+  var bar = document.getElementById("filters"), s = document.getElementById("filters-sentinel");
+  if(!bar || !s || !bar.classList.contains("stuck")) return;
+  var now = window.pageYOffset || document.documentElement.scrollTop;
+  var y = Math.max(0, s.getBoundingClientRect().top + now);
+  /* a long glide back up feels sluggish — jump if it's more than a couple of screens */
+  var far = Math.abs(now - y) > window.innerHeight * 2;
+  window.scrollTo({top: y, behavior: (REDUCED_MOTION || far) ? "auto" : "smooth"});
+}
+
 function renderCatManager(){
   var el = document.getElementById("cat-manager"); if(!el) return;
+  if(!editing()){ el.innerHTML = ""; return; }
+  var prev = document.getElementById("cat-input");
+  var keep = prev ? prev.value : "", hadFocus = !!prev && document.activeElement === prev;
   var cats = state.categories || [];
   var html = '<span class="cm-label">Categories</span>';
-  cats.forEach(function(c){
-    html += '<span class="cm-pill"><span class="cm-name" contenteditable="true" spellcheck="false" data-cat="' + esc(c) + '">' + esc(c) + '</span>' +
-            '<button class="cm-del" type="button" data-delcat="' + esc(c) + '" aria-label="Remove category">&times;</button></span>';
+  cats.forEach(function(c, i){
+    html += '<span class="cm-pill">' +
+      (i > 0 ? '<button class="cm-move" type="button" data-catleft="' + esc(c) + '" title="Move left" aria-label="Move ' + esc(c) + ' left">&lsaquo;</button>' : '') +
+      '<span class="cm-name" contenteditable="true" spellcheck="false" title="Click to rename" data-cat="' + esc(c) + '">' + esc(c) + '</span>' +
+      '<span class="cm-count">' + countFor(c) + '</span>' +
+      '<button class="cm-del" type="button" data-delcat="' + esc(c) + '" title="Remove" aria-label="Remove ' + esc(c) + '">&times;</button>' +
+      '</span>';
   });
-  html += '<span class="cm-add"><input id="cat-input" type="text" placeholder="New category" autocomplete="off"><button id="cat-add-btn" type="button">Add</button></span>';
+  html += '<span class="cm-add"><input id="cat-input" type="text" placeholder="New category" maxlength="40" autocomplete="off">' +
+          '<button id="cat-add-btn" type="button">Add</button></span>';
   el.innerHTML = html;
+  var ni = document.getElementById("cat-input");
+  if(ni){ ni.value = keep; if(hadFocus) ni.focus(); }
+}
+function updateCatCounts(){
+  [].forEach.call(document.querySelectorAll("#cat-manager .cm-pill"), function(pill){
+    var nm = pill.querySelector(".cm-name"), ct = pill.querySelector(".cm-count");
+    if(nm && ct) ct.textContent = countFor(nm.getAttribute("data-cat"));
+  });
 }
 function renderTagRow(el, p){
   var row = el.querySelector('[data-tagrow]'); if(!row) return;
   var cats = state.categories || [];
-  if(editMode && editable){
+  if(editing()){
     var html = '<span class="tr-label">Tags</span>';
-    if(!cats.length){ row.innerHTML = html + '<span class="tr-hint">add a category below first</span>'; return; }
+    if(!cats.length){ row.innerHTML = html + '<span class="tr-hint">add a category above first</span>'; return; }
     cats.forEach(function(c){
       var sel = (p.tags||[]).indexOf(c) >= 0;
-      html += '<button class="tag-toggle' + (sel?' on':'') + '" type="button" data-tagtoggle="' + esc(c) + '">' + esc(c) + '</button>';
+      html += '<button class="tag-toggle' + (sel?' on':'') + '" type="button" aria-pressed="' + sel + '" data-tagtoggle="' + esc(c) + '">' + esc(c) + '</button>';
     });
     row.innerHTML = html;
   } else {
@@ -698,42 +922,63 @@ function renderTagRow(el, p){
 function refreshTagRows(){
   state.pieces.forEach(function(p){ var el = built[p.id]; if(el) renderTagRow(el, p); });
 }
+/* "cinematic" and "Cinematic" would share one #link, so treat them as the same */
+function catExists(name, except){
+  var s = slug(name);
+  return state.categories.some(function(c){ return c !== except && slug(c) === s; });
+}
 function addCategory(){
   var inp = document.getElementById("cat-input"); if(!inp) return;
   var name = (inp.value || "").replace(/\s+/g, " ").trim();
-  if(!name) return;
-  if(state.categories.indexOf(name) >= 0){ inp.value = ""; return; }
-  state.categories.push(name); save();
-  renderCatManager(); renderFilters(); refreshTagRows();
+  if(!name || !slug(name)){ inp.focus(); return; }
+  inp.value = "";
+  if(!catExists(name)){
+    state.categories.push(name); save();
+    renderCatManager(); refreshTagRows(); applyFilter(false);
+  }
   var ni = document.getElementById("cat-input"); if(ni) ni.focus();
 }
 function removeCategory(name){
   var i = state.categories.indexOf(name); if(i < 0) return;
+  var n = countFor(name);
+  if(n && !window.confirm("Remove “" + name + "”? It’s on " + n + (n === 1 ? " reel" : " reels") +
+                          " — they’ll just lose this tag.")) return;
   state.categories.splice(i, 1);
   state.pieces.forEach(function(p){ if(p.tags){ var j = p.tags.indexOf(name); if(j >= 0) p.tags.splice(j, 1); } });
-  if(activeFilter === name) activeFilter = null;
-  save(); renderCatManager(); renderFilters(); renderWork();
+  save(); renderCatManager(); refreshTagRows(); applyFilter(false);
+}
+function moveCategoryLeft(name){
+  var i = state.categories.indexOf(name); if(i <= 0) return;
+  state.categories.splice(i, 1);
+  state.categories.splice(i - 1, 0, name);
+  save(); renderCatManager(); refreshTagRows(); applyFilter(false);
 }
 function commitRename(nm){
   var oldName = nm.getAttribute("data-cat");
   var newName = (nm.textContent || "").replace(/\s+/g, " ").trim();
   if(!oldName) return;
-  if(!newName || newName === oldName || state.categories.indexOf(newName) >= 0){ nm.textContent = oldName; return; }
+  if(!newName || !slug(newName) || newName === oldName || catExists(newName, oldName)){ nm.textContent = oldName; return; }
   var i = state.categories.indexOf(oldName); if(i >= 0) state.categories[i] = newName;
   state.pieces.forEach(function(p){ if(p.tags){ var j = p.tags.indexOf(oldName); if(j >= 0) p.tags[j] = newName; } });
-  if(activeFilter === oldName) activeFilter = newName;
-  save(); renderCatManager(); renderFilters(); refreshTagRows();
+  if(activeFilter === oldName){ activeFilter = newName; syncHash(); }
+  /* update this pill in place: rebuilding the manager here (on blur) would
+     swallow a click that is landing on one of its other buttons */
+  nm.textContent = newName;
+  [].forEach.call(nm.closest(".cm-pill").querySelectorAll("[data-cat],[data-delcat],[data-catleft]"), function(x){
+    if(x.hasAttribute("data-cat")) x.setAttribute("data-cat", newName);
+    if(x.hasAttribute("data-delcat")){ x.setAttribute("data-delcat", newName); x.setAttribute("aria-label", "Remove " + newName); }
+    if(x.hasAttribute("data-catleft")){ x.setAttribute("data-catleft", newName); x.setAttribute("aria-label", "Move " + newName + " left"); }
+  });
+  save(); refreshTagRows(); renderFilters();
 }
-
-function render(){ renderHeader(); renderWork(); applyMode(); }
 
 /* ---------------- editing ---------------- */
 document.addEventListener("input", function(e){
   var el = e.target.closest("[data-field]");
-  if(!el || !editMode || !editable) return;
+  if(!el || !editing()) return;
   var name = el.dataset.field;
   var host = el.closest("[data-id]");
-  var val = el.textContent.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  var val = el.textContent.replace(/ /g, " ").replace(/\s+/g, " ").trim();
   if(host){ var p = byId(host.dataset.id); if(p) p[name] = val; }
   else { state.header[name] = val; if(name === "name") renderHeaderTitle(); }
   save();
@@ -751,7 +996,7 @@ document.addEventListener("paste", function(e){
   document.execCommand("insertText", false, txt);
 });
 document.addEventListener("keydown", function(e){
-  var el = e.target.closest("[data-field]");
+  var el = e.target.closest && e.target.closest("[data-field]");
   if(el && e.key === "Enter" && el.hasAttribute("data-single")){ e.preventDefault(); el.blur(); }
   if(el && e.key === "Escape"){ el.blur(); }
 });
@@ -772,12 +1017,14 @@ function addReel(){
   }
   var dupe = state.pieces.some(function(p){ return p.code === parsed.code; });
   if(dupe){ input.value = ""; input.placeholder = "That reel is already on the page."; return; }
-  state.pieces.push({id:uid(), kind:parsed.kind, code:parsed.code, title:"", role:"", desc:"", stat:""});
+  var p = {id:uid(), kind:parsed.kind, code:parsed.code, title:"", role:"", desc:"", stat:"", tags:[]};
+  state.pieces.unshift(p);                              /* newest first, like the rest of the page */
   input.value = "";
   input.placeholder = "Paste an Instagram reel link…";
+  if(activeFilter){ activeFilter = null; syncHash(); }  /* make sure the new reel is visible */
   save(); render();
-  var last = built[state.pieces[state.pieces.length - 1].id];
-  if(last) last.scrollIntoView({behavior:"smooth", block:"center"});
+  var el = built[p.id];
+  if(el) el.scrollIntoView({behavior: REDUCED_MOTION ? "auto" : "smooth", block: "center"});
 }
 
 document.getElementById("add-btn").onclick = addReel;
@@ -794,14 +1041,23 @@ document.addEventListener("click", function(e){
   if(i < 0) return;
 
   if(b.dataset.remove){
+    var title = state.pieces[i].title;
+    if(!window.confirm(title ? "Remove “" + title + "” from the page?" : "Remove this reel from the page?")) return;
     state.pieces.splice(i, 1);
+    if(embedIO) embedIO.unobserve(host.querySelector(".stage"));
     delete built[id];
-  } else {
-    var j = b.dataset.move === "up" ? i - 1 : i + 1;
-    if(j < 0 || j >= state.pieces.length) return;
-    var tmp = state.pieces[i]; state.pieces[i] = state.pieces[j]; state.pieces[j] = tmp;
+    save(); render();
+    return;
   }
+  /* step past the next reel you can actually see, so it works while filtered */
+  var j = neighborIndex(i, b.dataset.move === "up" ? -1 : 1);
+  if(j < 0) return;
+  var item = state.pieces.splice(i, 1)[0];
+  state.pieces.splice(j, 0, item);
+  /* keep the reel you're moving under your pointer, so you can click again */
+  var before = host.getBoundingClientRect().top;
   save(); render();
+  window.scrollBy(0, host.getBoundingClientRect().top - before);
 });
 
 document.getElementById("mode-btn").onclick = function(){
@@ -813,19 +1069,33 @@ document.getElementById("mode-btn").onclick = function(){
   applyMode();
 };
 
-/* filter bar — works for everyone, both modes */
+/* filter bar — for everyone, in both modes; clicking the active chip again goes back to All */
 document.getElementById("filters").addEventListener("click", function(e){
   var b = e.target.closest("[data-filter]"); if(!b) return;
-  var f = b.getAttribute("data-filter");
-  activeFilter = f ? f : null;
-  renderWork();
+  var f = b.getAttribute("data-filter") || null;
+  setFilter(f === activeFilter ? null : f);
 });
+window.addEventListener("hashchange", function(){
+  var f = filterFromHash();
+  if(f !== activeFilter){ activeFilter = f; applyFilter(true); }
+});
+/* a hairline under the bar once it's stuck to the top */
+(function(){
+  var s = document.getElementById("filters-sentinel"), bar = document.getElementById("filters");
+  if(!s || !bar || !window.IntersectionObserver) return;
+  new IntersectionObserver(function(entries){
+    var en = entries[0];
+    bar.classList.toggle("stuck", !en.isIntersecting && en.boundingClientRect.top < 0);
+  }).observe(s);
+})();
 
-/* category manager — add / remove / rename (edit mode) */
+/* category manager — add / rename / reorder / remove (edit mode) */
 (function(){
   var cm = document.getElementById("cat-manager");
   cm.addEventListener("click", function(e){
     if(e.target.closest("#cat-add-btn")){ addCategory(); return; }
+    var mv = e.target.closest("[data-catleft]");
+    if(mv){ moveCategoryLeft(mv.getAttribute("data-catleft")); return; }
     var del = e.target.closest("[data-delcat]");
     if(del) removeCategory(del.getAttribute("data-delcat"));
   });
@@ -845,24 +1115,43 @@ document.getElementById("filters").addEventListener("click", function(e){
 /* per-reel tag toggles (edit mode) */
 document.getElementById("work").addEventListener("click", function(e){
   var tg = e.target.closest("[data-tagtoggle]"); if(!tg) return;
-  if(!(editMode && editable)) return;
+  if(!editing()) return;
   var host = tg.closest("[data-id]"); if(!host) return;
   var p = byId(host.dataset.id); if(!p) return;
   if(!p.tags) p.tags = [];
   var c = tg.getAttribute("data-tagtoggle");
   var k = p.tags.indexOf(c);
   if(k >= 0) p.tags.splice(k, 1); else p.tags.push(c);
-  save(); renderTagRow(host, p); renderFilters();
+  save(); renderTagRow(host, p); updateCatCounts(); renderFilters();
+  var again = [].filter.call(host.querySelectorAll("[data-tagtoggle]"), function(x){ return x.getAttribute("data-tagtoggle") === c; })[0];
+  if(again) again.focus();
 });
 
 /* ---------------- export a finished, uneditable copy ---------------- */
 var STATE_RE = /<script type="application\/json" id="pf-state">[\s\S]*?<\/script>/;
+function headMeta(){
+  var h = state.header;
+  var title = (h.name ? h.name + " — " : "") + "Selected Work";
+  var desc = [h.tagline, h.location, h.instagram]
+    .map(function(x){ return String(x || "").trim(); })
+    .filter(Boolean).join(" · ");
+  return {title: title, desc: desc};
+}
 document.getElementById("export-btn").onclick = function(){
   var payload = {v:1, published:true, header:state.header, pieces:state.pieces, categories:state.categories};
   var json = JSON.stringify(payload).replace(/</g, "\\u003c");
+  var m = headMeta();
   var doc = PRISTINE.replace(STATE_RE, function(){
     return '<script type="application/json" id="pf-state">' + json + '<\/script>';
   });
+  /* each visitor's theme is decided on their own device, not baked in */
+  doc = doc.replace(/(<html\b[^>]*?)\s+data-theme="[^"]*"/i, function(_, a){ return a; });
+  /* link previews (and search engines) read these without running any script */
+  doc = doc.replace(/<title>[\s\S]*?<\/title>/i, function(){ return "<title>" + esc(m.title) + "</title>"; });
+  doc = doc.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(")/gi,
+                    function(_, a, b){ return a + esc(m.desc) + b; });
+  doc = doc.replace(/(<meta property="og:title" content=")[^"]*(")/i,
+                    function(_, a, b){ return a + esc(m.title) + b; });
   if(!/^\s*<!doctype/i.test(doc)) doc = "<!doctype html>\n" + doc;
 
   /* index.html so a host serves it at the bare URL, not /some-name.html */
@@ -875,28 +1164,32 @@ document.getElementById("export-btn").onclick = function(){
   var btn = document.getElementById("export-btn");
   btn.textContent = "Saved as index.html";
   setTimeout(function(){ btn.textContent = "Export page"; }, 2200);
+  toast("Exported. Replace index.html in your repo with this file, then push to publish.", 8000);
 };
 
 /* ---------------- boot curtain ---------------- */
 var boot = document.getElementById("boot"), bootDone = false, bootT0 = Date.now();
+var pendingToast = null;
 
 function dropBoot(){
   if(bootDone) return;
   bootDone = true;
   boot.classList.add("gone");
   setTimeout(function(){ if(boot.parentNode) boot.parentNode.removeChild(boot); }, 700);
-}
-/* only wait on what's above the fold — ten reels shouldn't hold the curtain */
-function bootReady(){
-  var n = Math.min(3, state.pieces.length), ok = 0;
-  for(var i = 0; i < n; i++){
-    var el = built[state.pieces[i].id]; if(!el) continue;
-    var stage = el.querySelector(".stage");
-    var frame = stage.querySelector("iframe");
-    if(stage.classList.contains("failed") ||
-       (frame && frame.getBoundingClientRect().height >= 200)) ok++;
+  if(pendingToast){
+    var msg = pendingToast; pendingToast = null;
+    setTimeout(function(){ toast(msg, 9000); }, 500);
   }
-  return ok >= n;
+}
+/* only wait on the first few reels you'll actually see */
+function bootReady(){
+  var shown = state.pieces.filter(matchesFilter).slice(0, 3), ok = 0;
+  shown.forEach(function(p){
+    var el = built[p.id]; if(!el) return;
+    var stage = el.querySelector(".stage");
+    if(stage.classList.contains("failed") || stageSized(stage)) ok++;
+  });
+  return ok >= shown.length;
 }
 function bootPoll(){
   if(bootDone) return;
@@ -912,12 +1205,16 @@ function bootPoll(){
   function current(){
     return document.documentElement.getAttribute("data-theme") || (mq && mq.matches ? "dark" : "light");
   }
+  function label(theme){
+    btn.setAttribute("aria-pressed", theme === "dark");
+    btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  }
   function apply(theme, persist){
     document.documentElement.setAttribute("data-theme", theme);
-    btn.setAttribute("aria-pressed", theme === "dark");
+    label(theme);
     if(persist){ try{ localStorage.setItem("theme", theme); }catch(e){} }
   }
-  btn.setAttribute("aria-pressed", current() === "dark");
+  label(current());
   btn.addEventListener("click", function(){
     apply(current() === "dark" ? "light" : "dark", true);
   });
@@ -931,10 +1228,20 @@ function bootPoll(){
 })();
 
 /* ---------------- go ---------------- */
-render();
 editMode = editable && EDIT_PARAM;   /* ?edit opens straight into edit mode */
-if(editMode) applyMode();
+activeFilter = filterFromHash();     /* andn.mov/#cinematic opens pre-filtered */
+render();
 document.getElementById("boot-name").textContent = state.header.name || "Selected work";
+if(draftSetAside){
+  pendingToast = "The live page changed since your last draft here, so you’re editing the current version. Your older draft was kept aside.";
+}else if(editable && EDIT_PARAM){
+  try{
+    if(!sessionStorage.getItem("pf-edit-hint")){
+      sessionStorage.setItem("pf-edit-hint", "1");
+      pendingToast = "Edits save as a draft in this browser. When you’re done, Export page and replace index.html in your repo.";
+    }
+  }catch(e){}
+}
 setTimeout(bootPoll, 400);   /* a floor, so a warm cache doesn't just flash */
 window.addEventListener("load", processEmbeds);
 </script></body></html>
