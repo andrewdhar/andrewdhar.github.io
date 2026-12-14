@@ -153,12 +153,47 @@ body.editing .contact{display:flex}
    measures) but invisible behind the placeholder */
 .stage:not(.ready) iframe{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
 
-/* self-hosted video: our own player, sized to the video's real shape */
+/* self-hosted video, dressed as an Instagram embed card so it sits naturally
+   next to the real ones: Instagram's own header (avatar, handle, View profile —
+   a live embed clipped to its top strip), our player at the video's real shape,
+   and an Instagram-style footer linking to the post */
 .stage.self{
-  aspect-ratio:var(--ar,16/9);border-radius:14px;overflow:hidden;background:#000;
+  border-radius:14px;overflow:hidden;background:#fff;color:#262626;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   box-shadow:0 0 0 1px var(--rule),0 16px 36px -24px rgba(10,14,22,.55);
 }
+.ig-head{
+  position:relative;height:54px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:0 12px;overflow:hidden;background:#fff;
+}
+.ig-user{display:flex;align-items:center;gap:10px;min-width:0;color:#262626;font-size:14px;font-weight:600;text-decoration:none}
+.ig-ava{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)}
+.ig-view{flex:none;background:#4a5df9;color:#fff;border-radius:4px;padding:5px 12px;font-size:14px;font-weight:600;text-decoration:none}
+/* Instagram's real header, laid over ours once it has rendered */
+.stage .ig-head iframe{
+  position:absolute!important;top:0;left:0;height:640px!important;
+  border-radius:0!important;box-shadow:none!important;background:#fff;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.stage .ig-head iframe.on{opacity:1;pointer-events:auto}
+.ig-media{position:relative;aspect-ratio:var(--ar,16/9);background:#000}
 .stage.self video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+/* footer: same sizes and colours as Instagram's own embed footer */
+.ig-more{
+  display:flex;align-items:center;height:44px;margin:0 12px;
+  color:#4a5df9;font-size:14px;font-weight:600;text-decoration:none;
+}
+.ig-more:hover{text-decoration:underline}
+.ig-actions{display:flex;align-items:center;gap:14px;margin:0 10px;padding:8px 0;border-top:1px solid #dbdbdb}
+.ig-actions a,.ig-comment a{display:inline-flex;color:#1c1e21;text-decoration:none}
+.ig-actions a:last-child{margin-left:auto}
+.ig-actions svg{width:24px;height:24px}
+.ig-comment{
+  display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 10px;
+  border-top:1px solid #dbdbdb;font-size:14px;
+}
+.ig-comment a:first-child{color:#737373}
+.ig-comment svg{width:24px;height:24px}
 .vid-play{
   position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:999px;border:0;padding:0;
   display:grid;place-items:center;cursor:pointer;color:#fff;
@@ -485,7 +520,7 @@ body:not(.published) .to-top{bottom:84px}   /* clear the Edit / Export toolbar *
 @media (max-width:880px){.to-top{right:14px;bottom:14px}body:not(.published) .to-top{bottom:74px}}
 </style>
 
-<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"340","views":"68,841","likes":"1,456","about":"I’m a UC San Diego student who shoots and edits short-form video — weekly vlogs, fast-paced comic edits, and cinematic pieces cut to music.","resume":"","skills":"Shooting, Editing, Sound design, Color grading, Adobe After Effects, Lumix S5II, DJI Osmo Pocket 4"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"],"featured":true},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"]},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recent trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"],"featured":true},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[],"featured":true},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
+<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"340","views":"68,841","likes":"1,456","about":"I’m a UC San Diego student who shoots and edits short-form video — weekly vlogs, fast-paced comic edits, and cinematic pieces cut to music.","resume":"","skills":"Shooting, Editing, Sound design, Color grading, Adobe After Effects, Lumix S5II, DJI Osmo Pocket 4"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"],"featured":true},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"],"video":"media/DdUTizcGn04.mp4","poster":"media/DdUTizcGn04.jpg","aspect":"1080/720"},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recent trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"],"featured":true},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[],"featured":true},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
 
 </head><body><div id="boot">
   <div>
@@ -720,15 +755,40 @@ function buildPiece(p){
     'or the post was removed.</p><a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram</a></div>';
   var stage;
   if(p.video){
-    /* a self-hosted copy plays in our own player — no Instagram layout to break */
+    /* A self-hosted copy, for a reel whose Instagram embed is broken on
+       Instagram's side (see NOTES.md) — shown in an embed-style card. */
     var ar = /^\d+\s*\/\s*\d+$/.test(p.aspect || "") ? p.aspect : "16/9";
+    var ig = igHandle(state.header.instagram);
+    if(!/^[A-Za-z0-9._]+$/.test(ig)) ig = "";
+    var profile = ig ? "https://www.instagram.com/" + ig + "/" : link;
+    var ico = function(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'; };
+    var ext = ' target="_blank" rel="noopener"';
     stage =
-      '<div class="stage self ready" style="--ar:' + esc(ar) + '">' +
-        '<video class="vid" preload="none" playsinline controlslist="nodownload"' +
-          (p.poster ? ' poster="' + esc(p.poster) + '"' : '') + ' src="' + esc(p.video) + '"></video>' +
-        '<button class="vid-play" type="button" aria-label="Play ' + esc(p.title || "video") + '">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' +
-        '</button>' + fallback +
+      '<div class="stage self ready">' +
+        '<div class="ig-head" data-ighead>' +
+          '<a class="ig-user" href="' + esc(profile) + '"' + ext + '><span class="ig-ava" aria-hidden="true"></span>' + esc(ig || "Instagram") + '</a>' +
+          '<a class="ig-view" href="' + esc(profile) + '"' + ext + '>View profile</a>' +
+        '</div>' +
+        '<div class="ig-media" style="--ar:' + esc(ar) + '">' +
+          '<video class="vid" preload="none" playsinline controlslist="nodownload"' +
+            (p.poster ? ' poster="' + esc(p.poster) + '"' : '') + ' src="' + esc(p.video) + '"></video>' +
+          '<button class="vid-play" type="button" aria-label="Play ' + esc(p.title || "video") + '">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' +
+          '</button>' + fallback +
+        '</div>' +
+        '<a class="ig-more" href="' + esc(link) + '"' + ext + '>View more on Instagram</a>' +
+        '<div class="ig-actions">' +
+          '<a href="' + esc(link) + '"' + ext + ' aria-label="Like on Instagram">' + ico("M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z") + '</a>' +
+          '<a href="' + esc(link) + '"' + ext + ' aria-label="Comment on Instagram">' + ico("M20.7 16.6A9.5 9.5 0 1 0 17 20.1l4 1.4-.3-4.9Z") + '</a>' +
+          '<a href="' + esc(link) + '"' + ext + ' aria-label="Share from Instagram">' + ico("M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8") + '</a>' +
+          '<a href="' + esc(link) + '"' + ext + ' aria-label="Save on Instagram">' + ico("M19 21l-7-6.2L5 21V3h14v18Z") + '</a>' +
+        '</div>' +
+        '<div class="ig-comment">' +
+          '<a href="' + esc(link) + '"' + ext + '>Add a comment...</a>' +
+          '<a href="' + esc(link) + '"' + ext + ' aria-label="Open on Instagram">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>' +
+          '</a>' +
+        '</div>' +
       '</div>';
   } else {
     /* the Instagram iframe is created when the reel nears the screen (activateStage) */
@@ -807,9 +867,25 @@ var embedIO = null;
 function activateStage(stage){
   if(stage._active) return;
   stage._active = true;
-  if(stage.classList.contains("self")) return;          /* our own <video>: nothing to load yet */
   var host = stage.closest("[data-id]"), p = host && byId(host.dataset.id);
   if(!p) return;
+  if(stage.classList.contains("self")){
+    /* our own <video> needs nothing yet; just lay Instagram's real header strip
+       (avatar, handle, View profile) over the stand-in one. It is revealed only
+       once Instagram reports it has rendered (message listener below). */
+    var head = stage.querySelector("[data-ighead]");
+    if(head && p.code && /^[A-Za-z0-9_-]+$/.test(p.code)){
+      var hf = document.createElement("iframe");
+      hf.className = "ig-head-frame";
+      hf.setAttribute("credentialless", "");
+      try{ hf.credentialless = true; }catch(e){}
+      hf.setAttribute("scrolling", "no");
+      hf.title = "Instagram profile header";
+      hf.src = "https://www.instagram.com/" + p.kind + "/" + p.code + "/embed/?cr=1&v=14";
+      head.appendChild(hf);
+    }
+    return;
+  }
   /* We build Instagram's iframe ourselves instead of loading its embed.js, so
      it can be "credentialless": loaded without the visitor's Instagram cookies.
      Logged-in viewers otherwise get a different version of the embed page whose
@@ -888,6 +964,7 @@ window.addEventListener("message", function(e){
   for(var i = 0; i < frames.length; i++){
     var f = frames[i];
     if(f.contentWindow !== e.source) continue;
+    if(f.classList.contains("ig-head-frame")){ f.classList.add("on"); return; }   /* header strip only: it has rendered */
     var w = Math.round(f.getBoundingClientRect().width);
     if(!w) return;                                            /* hidden — ignore */
     if(!f._fitW || Math.abs(w - f._fitW) > 3){ f._fitW = w; f._fitH = h; }   /* new width: start over */
