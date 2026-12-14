@@ -8,6 +8,7 @@
 <meta property="og:url" content="https://andn.mov/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://andn.mov/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2315171C'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-style='italic' fill='%23FBFBFC'%3Ea%3C/text%3E%3Ccircle cx='48' cy='44' r='3.4' fill='%237FA8D8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
@@ -94,17 +95,38 @@ body.published .stats div:has(dd:empty){display:none}
   font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:var(--ink-2);
   margin:20px 0 0;max-width:34ch;
 }
-.contact{
-  margin:30px 0 0;font-size:14.5px;color:var(--muted);
-  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;
-}
-.contact [data-field]{color:var(--ink-2)}
+.about{margin:18px 0 0;max-width:62ch;font-size:16px;line-height:1.7;color:var(--ink-2)}
+/* contact buttons, built from the fields below */
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 0}
+.cta:empty{display:none}
+.cta-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;border:1px solid var(--rule);background:var(--surface);color:var(--ink);transition:border-color .15s,color .15s,background .15s,transform .15s}
+.cta-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.cta-btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.cta-btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--btn-fg)}
+.cta-loc{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-left:4px}
+.cta-loc svg{width:14px;height:14px}
+/* the raw contact values: only while editing (visitors get the buttons) */
+.contact{display:none;margin:22px 0 0;font-size:14px;color:var(--muted);flex-wrap:wrap;gap:10px}
+body.editing .contact{display:flex}
+.cf{display:inline-flex;align-items:baseline;gap:9px;background:var(--surface);border:1px dashed var(--rule);border-radius:9px;padding:7px 12px;min-width:0}
+.cf-wide{flex:1 1 100%}
+.cf-k{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.contact [data-field]{color:var(--ink-2);min-width:40px}
+.skills{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills:empty{display:none}
+.skills li{font-size:12.5px;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:5px 12px}
 .mast-rule{height:1px;background:var(--rule);margin:64px 0 0}
 
 .section-label{
   font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--faint);margin:56px 0 0;
+  color:var(--faint);margin:0;
 }
+.work-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:56px 0 0}
+.view-toggle{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--surface)}
+.vt{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.vt svg{width:13px;height:13px;fill:currentColor}
+.vt:hover{color:var(--ink)}
+.vt.on{background:var(--btn-bg);color:var(--btn-fg)}
 
 /* ---------- pieces ---------- */
 .work{display:flex;flex-direction:column}
@@ -114,7 +136,7 @@ body.published .stats div:has(dd:empty){display:none}
   align-items:center;padding:72px 0;border-top:1px solid var(--rule-2);
 }
 .piece.is-first{border-top:0;padding-top:34px}
-.piece[hidden]{display:none}
+.piece[hidden]{display:none!important}
 @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .piece.reveal{animation:reveal .45s cubic-bezier(.2,.7,.2,1) both}
 
@@ -128,7 +150,9 @@ body.published .stats div:has(dd:empty){display:none}
    which leaves it floating in the middle of a half-page column — override it */
 .stage iframe{
   width:100%!important;min-width:0!important;max-width:100%!important;
-  border-radius:12px!important;
+  /* drop Instagram's own grey border and bottom gap for a cleaner card */
+  border:0!important;margin:0!important;border-radius:14px!important;
+  box-shadow:0 0 0 1px var(--rule),0 16px 36px -24px rgba(10,14,22,.55)!important;
 }
 .loading{
   aspect-ratio:1/1.03;border-radius:12px;background:var(--surface);
@@ -270,10 +294,11 @@ body.published .toolbar{display:none}
 .ghost-meta .title{color:#B4BBC7}
 .ghost-meta .desc{color:#C3C9D4}
 
-.foot{
-  margin-top:96px;padding-top:26px;border-top:1px solid var(--rule);
-  font-size:13px;color:var(--faint);
-}
+.foot{margin-top:110px;padding-top:48px;border-top:1px solid var(--rule)}
+.foot-title{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.15;margin:0;color:var(--ink)}
+.foot-sub{margin:10px 0 0;color:var(--muted);font-size:15px}
+.foot .cta{margin-top:24px}
+.foot-meta{margin:56px 0 0;font-size:13px;color:var(--faint)}
 
 @media (max-width:880px){
   :root{--reel:100%}
@@ -411,9 +436,38 @@ body.editing .cat-manager{display:flex}
   .filters{margin:0 -22px;padding:10px 64px 10px 22px}
   .toast{left:14px;right:14px;bottom:76px;max-width:none}
 }
+
+/* ---------- featured ---------- */
+.feat-badge{margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.chip.chip-feat:not(.on){color:var(--accent)}
+.mini.feat-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- grid layout (desktop) ---------- */
+@media (min-width:881px){
+  .work.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 30px;padding-top:36px}
+  .work.grid .piece{display:flex;flex-direction:column;gap:20px;padding:0;border-top:0;align-items:stretch}
+  .work.grid .title{font-size:clamp(21px,1.9vw,25px)}
+  .work.grid .role{margin-bottom:8px}
+  .work.grid .feat-badge{margin-bottom:8px}
+  .work.grid .desc{font-size:14.5px;line-height:1.6;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body.editing .work.grid .desc{display:block;overflow:visible}
+  .work.grid .stat{font-size:12px;margin-top:10px}
+  .work.grid .permalink{margin-top:14px;font-size:13px}
+  .work.grid .tagrow{margin-top:12px}
+}
+@media (min-width:881px) and (max-width:1180px){.work.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:880px){.view-toggle{display:none}}
+
+/* ---------- back to top ---------- */
+.to-top{position:fixed;right:22px;bottom:22px;z-index:45;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;padding:0;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--rule);color:var(--ink-2);cursor:pointer;box-shadow:0 6px 20px -10px rgba(20,25,40,.4);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,color .15s,border-color .15s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{color:var(--accent);border-color:var(--accent)}
+.to-top svg{width:16px;height:16px}
+body:not(.published) .to-top{bottom:84px}   /* clear the Edit / Export toolbar */
+@media (max-width:880px){.to-top{right:14px;bottom:14px}body:not(.published) .to-top{bottom:74px}}
 </style>
 
-<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"]},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"]},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recent trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"]},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[]},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
+<script type="application/json" id="pf-state">{"v":1,"published":true,"header":{"name":"Andrew Dharmawan","tagline":"Videographer + Digital Content Creator | just for fun and nothing too professional yet","email":"","instagram":"@andn.mov","location":"San Diego","followers":"106","views":"46,875","likes":"1,456","about":"I’m a UC San Diego student who shoots and edits short-form video — weekly vlogs, fast-paced comic edits, and cinematic pieces cut to music.","resume":"","skills":"Shooting, Editing, Sound design, Color grading, Adobe After Effects, Lumix S5II, DJI Osmo Pocket 4"},"pieces":[{"id":"n1","kind":"reel","code":"DeC8OOSSIMZ","title":"The Boogley at UCSD","role":"","desc":"the boogley at UCSD","stat":"5,629 views - Steve Lacy, Playground - shot on the DJI Osmo Pocket 4","tags":["Cinematic"],"featured":true},{"id":"n2","kind":"reel","code":"Ddf05uoJe-p","title":"Soccer w/ Friends","role":"","desc":"lowk fire way to record sports hangouts w/ friends","stat":"2,494 views - cinematic pickup soccer","tags":["Cinematic"]},{"id":"n3","kind":"reel","code":"DdaL22rpZKt","title":"I'm Kinda New to This","role":"","desc":"I'm kinda new to this...","stat":"Daniel Caesar - cinematic edit","tags":["Cinematic","Lyric / music"]},{"id":"n4","kind":"reel","code":"DdVnUFqJ6jh","title":"The Pitfall","role":"","desc":"It's tough to ignore the pitfall...","stat":"","tags":[]},{"id":"n5","kind":"reel","code":"DdUTizcGn04","title":"Game-Boy Soccer Edit","role":"","desc":"trying to gear my videos for views in a series-style way of posting","stat":"shot on Lumix S5II - soccer series","tags":["Fast-paced"]},{"id":"n6","kind":"reel","code":"DdEn2V7G0Vo","title":"Balboa Park(ing) | weekly footage 3","role":"","desc":"weekly footage 3 // balboa park(ing)","stat":"Omar Apollo, Evergreen - cinematic vlog","tags":["Weekly series","Cinematic","Vlog"]},{"id":"s1","kind":"reel","code":"DcwQsD2m3gf","title":"LA Trip | weekly footage pt. 02","role":"","desc":"recent trip montage for fun","stat":"semi-trendy editing with the camera flashes + sounds","tags":["Weekly series","Cinematic"]},{"id":"s2","kind":"reel","code":"Dct1OKspLbS","title":"Afterimage | Do you Remember?","role":"","desc":"TW: EXTREMELY FLASHY SO BEWARE (and ~20 hours of editing)","stat":"not much views/likes but I learned a lot; experimenting with new forms of content","tags":["Fast-paced"]},{"id":"s3","kind":"reel","code":"DceZp4SpzFE","title":"Just Beachy | weekly footage pt. 01","role":"","desc":"","stat":"","tags":["Weekly series","Cinematic"]},{"id":"s4","kind":"reel","code":"DcRdv6Um1Pd","title":"Pickleball vol. 1 | Comic Edit","role":"","desc":"Fast-paced + highly edited montage of my friends and I playing pickleball :)","stat":"First","tags":["Fast-paced"],"featured":true},{"id":"s5","kind":"reel","code":"DcHY6D6pFbj","title":"Overthinking","role":"","desc":"First video of Summer 2026","stat":"Reflective and relatable content form; Oddly enough, it was my first video in a while yet it still performed pretty well","tags":[],"featured":true},{"id":"s6","kind":"reel","code":"DZGjxKApgda","title":"Who Knows? | Daniel Caesar Lyrics","role":"","desc":"Song lyrics to Newport Beach....","stat":"","tags":["Lyric / music"]},{"id":"s7","kind":"reel","code":"DY4sG5Dp-Ox","title":"UC San Diego Life","role":"","desc":"Basically","stat":"","tags":["Vlog"]},{"id":"s8","kind":"reel","code":"DYHJM7WpFu3","title":"It's been a while","role":"","desc":"Experimented with match-cuts + effects in Adobe AE","stat":"I hadn't edited any videos for a while since high school. Looking back, the color grading was sub-par but I'll give myself some slack.","tags":["Fast-paced"]},{"id":"pmtl53qibs4s","kind":"reel","code":"DFnl_uri8L2","title":"Sadie Hawkins Dance Promo","role":"","desc":"Project I took on for MD's ASB; very short and sweet","stat":"","tags":[]},{"id":"s9","kind":"reel","code":"DHi1BTppu0C","title":"(U)ncertainty of (C)ollege","role":"","desc":"My first film and reflective video shot in 2024 before college admissions letters were sent out.","stat":"I was very new to this, and honestly I am still surprised it turned out relatively well for what skills I knew at the time.","tags":["Cinematic"]},{"id":"s10","kind":"reel","code":"DYn1gWyTHUF","title":"KP Pie Fundraiser","role":"","desc":"Just a bunch of people getting pied","stat":"","tags":[]},{"id":"pmtl56gfrpv9","kind":"reel","code":"DDi896rxgB1","title":"Christmas Rally Recap","role":"","desc":"Project for ASB and MDTV","stat":"Was very fun to edit and the audio was a perfect trendy sound for this type of content.","tags":["Fast-paced"]}],"categories":["Weekly series","Fast-paced","Cinematic","Vlog","Lyric / music"]}</script>
 
 </head><body><div id="boot">
   <div>
@@ -454,13 +508,31 @@ body.editing .cat-manager{display:flex}
       </dl>
     </div>
     <p class="tagline" data-field="tagline" data-single="" data-ph="One line on what you make and who you make it for.">Filmmaker and short-form editor. I shoot, cut, and sound-design vertical video that people finish watching.</p>
+    <p class="about" data-field="about" data-single="" data-ph="A couple of lines about you: where you are, what you shoot, what you're looking for."></p>
+    <div class="cta" id="cta"></div>
+    <!-- the raw contact values; only shown while editing (visitors see the buttons above) -->
     <div class="contact">
-      <span data-field="email" data-single="" data-ph="email@example.com"></span>
-      <span data-field="instagram" data-single="" data-ph="@yourhandle">@andn.mov</span>
-      <span data-field="location" data-single="" data-ph="City"></span>
+      <span class="cf"><span class="cf-k">Email</span><span data-field="email" data-single="" data-ph="you@example.com"></span></span>
+      <span class="cf"><span class="cf-k">Instagram</span><span data-field="instagram" data-single="" data-ph="@yourhandle">@andn.mov</span></span>
+      <span class="cf"><span class="cf-k">Location</span><span data-field="location" data-single="" data-ph="City"></span></span>
+      <span class="cf"><span class="cf-k">Résumé link</span><span data-field="resume" data-single="" data-ph="https://… (PDF or Google Drive)"></span></span>
+      <span class="cf cf-wide"><span class="cf-k">Skills &amp; tools</span><span data-field="skills" data-single="" data-ph="Comma-separated: Editing, After Effects, Lumix S5II…"></span></span>
     </div>
+    <ul class="skills" id="skills" aria-label="Skills and tools"></ul>
     <div class="mast-rule"></div>
-    <p class="section-label">Selected work</p>
+    <div class="work-head">
+      <p class="section-label">Selected work</p>
+      <div class="view-toggle" id="view-toggle" role="group" aria-label="Layout">
+        <button class="vt" type="button" data-view="grid" aria-pressed="false" title="Grid">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.2"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></svg>
+          <span>Grid</span>
+        </button>
+        <button class="vt" type="button" data-view="list" aria-pressed="false" title="List">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="5" height="5" rx="1.2"/><rect x="1.5" y="9" width="5" height="5" rx="1.2"/><rect x="8.5" y="3.5" width="6" height="1.6" rx=".8"/><rect x="8.5" y="10.5" width="6" height="1.6" rx=".8"/></svg>
+          <span>List</span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <div class="filters-sentinel" id="filters-sentinel" aria-hidden="true"></div>
@@ -476,8 +548,19 @@ body.editing .cat-manager{display:flex}
   <main class="work" id="work"></main>
   <p class="no-match" id="no-match" hidden></p>
 
-  <footer class="foot" id="foot"></footer>
+  <footer class="foot">
+    <div class="foot-cta" id="foot-cta-wrap">
+      <p class="foot-title">Like what you see?</p>
+      <p class="foot-sub">I&rsquo;m open to editing and videography work &mdash; reach out.</p>
+      <div class="cta" id="foot-cta"></div>
+    </div>
+    <p class="foot-meta" id="foot"></p>
+  </footer>
 </div>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -496,7 +579,8 @@ var HEADER_DEFAULTS = {
   name: "Andrew Dharmawan",
   tagline: "Filmmaker and short-form editor. I shoot, cut, and sound-design vertical video that people finish watching.",
   email: "", instagram: "@andn.mov", location: "",
-  followers: "", views: "", likes: ""
+  followers: "", views: "", likes: "",
+  about: "", resume: "", skills: ""
 };
 var EDIT_PARAM = /[?&]edit\b/.test(location.search);
 var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -626,6 +710,7 @@ function buildPiece(p){
         'or the post was removed.</p><a class="btn" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram</a></div>' +
     '</div>' +
     '<div class="meta">' +
+      '<p class="feat-badge" data-featbadge hidden>&#9733; Featured</p>' +
       '<p class="role" data-field="role" data-single data-ph="Directed · Shot · Edited"></p>' +
       '<h2 class="title" data-field="title" data-single data-ph="Untitled"></h2>' +
       '<p class="desc" data-field="desc" data-single data-ph="One or two lines: the brief, the constraint you were working under, and what you did about it."></p>' +
@@ -633,6 +718,7 @@ function buildPiece(p){
       '<a class="permalink" href="' + esc(link) + '" target="_blank" rel="noopener">Watch on Instagram &#8599;</a>' +
       '<div class="tagrow" data-tagrow></div>' +
       '<div class="ctl">' +
+        '<button class="mini feat-btn" type="button" data-feature="1" aria-pressed="false">&#9734; Feature</button>' +
         '<button class="mini" type="button" data-move="up">Move up</button>' +
         '<button class="mini" type="button" data-move="down">Move down</button>' +
         '<button class="mini danger" type="button" data-remove="1">Remove</button>' +
@@ -725,7 +811,47 @@ function stageSized(stage){
   var f = stage.querySelector("iframe");
   return !!f && f.getBoundingClientRect().height >= 200;
 }
-function markReady(stage){ stage.classList.add("ready"); stage.classList.remove("failed"); }
+function markReady(stage){
+  stage.classList.add("ready"); stage.classList.remove("failed");
+  remeasureLater(stage);
+}
+/* Instagram sometimes measures an embed while it still shows a short "cover
+   photo" layout, then swaps in its taller video player without measuring
+   again — the player gets cut off with "View more on Instagram" lying across
+   it (it happens on slower first loads). A 1px width change makes the embed
+   report its size again, so nudge each one a few times after it loads. */
+function remeasureLater(stage){
+  if(stage._remeasure) return;
+  stage._remeasure = true;
+  [1500, 4500, 10000].forEach(function(ms){
+    setTimeout(function(){
+      var f = stage.querySelector("iframe");
+      if(!f || !f.getBoundingClientRect().width) return;   /* hidden by a filter; showing it re-measures anyway */
+      f.style.setProperty("width", "calc(100% - 1px)", "important");
+      setTimeout(function(){ f.style.removeProperty("width"); }, 250);
+    }, ms);
+  });
+}
+/* Keep the tallest size an embed reports at a given width: one broken embed
+   reports a smaller size every time it's asked, which would cut it off more. */
+window.addEventListener("message", function(e){
+  if(!/^https:\/\/(www\.)?instagram\.com$/.test(e.origin)) return;
+  var d = e.data;
+  if(typeof d === "string"){ try{ d = JSON.parse(d); }catch(_){ return; } }
+  if(!d || d.type !== "MEASURE" || !d.details) return;
+  var h = Math.round(+d.details.height); if(!(h > 0)) return;
+  var frames = document.querySelectorAll("#work .stage iframe");
+  for(var i = 0; i < frames.length; i++){
+    var f = frames[i];
+    if(f.contentWindow !== e.source) continue;
+    var w = Math.round(f.getBoundingClientRect().width);
+    if(!w) return;                                            /* hidden — ignore */
+    if(!f._fitW || Math.abs(w - f._fitW) > 3){ f._fitW = w; f._fitH = h; }   /* new width: start over */
+    else if(h > f._fitH) f._fitH = h;                         /* same width: only grow */
+    f.style.setProperty("height", f._fitH + "px", "important");
+    return;
+  }
+});
 /* React whenever the embed appears or resizes — however late — so a reel that
    loads long after page load always clears its placeholder. Instagram sizes
    off-screen reels lazily, so a fixed timeout can quit before the last ones
@@ -758,9 +884,48 @@ function renderHeader(){
   var k;
   for(k in HEADER_DEFAULTS) setField(document, k, state.header[k]);
   document.title = (state.header.name ? state.header.name + " — " : "") + "Selected Work";
+  renderHeaderExtras();
+}
+/* the buttons, skill chips and footer are built from the plain text fields,
+   so they update as you type in edit mode and vanish when a field is empty */
+function cleanEmail(s){ s = String(s || "").trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : ""; }
+function cleanURL(s){
+  s = String(s || "").trim(); if(!s) return "";
+  if(!/^https?:\/\//i.test(s)) s = "https://" + s;
+  try{ var u = new URL(s); return /^https?:$/.test(u.protocol) ? u.href : ""; }catch(e){ return ""; }
+}
+function igHandle(s){ return String(s || "").trim().replace(/^@+/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/.*$/, ""); }
+function ctaHTML(){
+  var h = state.header, html = "", primary = true;
+  var email = cleanEmail(h.email), resume = cleanURL(h.resume), ig = igHandle(h.instagram);
+  function btn(href, label, ext){
+    var cls = "cta-btn" + (primary ? " primary" : ""); primary = false;
+    return '<a class="' + cls + '" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + label + '</a>';
+  }
+  if(email) html += btn("mailto:" + email, "Email me", false);
+  if(resume) html += btn(resume, "Résumé <span aria-hidden=\"true\">&#8599;</span>", true);
+  if(ig && /^[A-Za-z0-9._]+$/.test(ig)) html += btn("https://www.instagram.com/" + ig + "/", "@" + esc(ig) + " <span aria-hidden=\"true\">&#8599;</span>", true);
+  return html;
+}
+function renderHeaderExtras(){
+  var h = state.header, links = ctaHTML();
+  var loc = String(h.location || "").trim();
+  var cta = document.getElementById("cta");
+  if(cta) cta.innerHTML = links + (loc ? '<span class="cta-loc">' +
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-7.7a4.5 4.5 0 0 0-9 0c0 3.5 4.5 7.7 4.5 7.7Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.8" r="1.6" fill="currentColor"/></svg>' +
+    esc(loc) + '</span>' : '');
+  var skills = document.getElementById("skills");
+  if(skills){
+    skills.innerHTML = String(h.skills || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean)
+      .map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("");
+  }
+  var fc = document.getElementById("foot-cta"), fw = document.getElementById("foot-cta-wrap");
+  if(fc) fc.innerHTML = links;
+  if(fw) fw.hidden = !links;
   var n = state.pieces.length;
   document.getElementById("foot").textContent =
-    n ? n + (n === 1 ? " piece" : " pieces") + " · Reels are embedded live from Instagram" : "";
+    "© " + new Date().getFullYear() + " " + (h.name || "") +
+    (n ? " · " + n + (n === 1 ? " reel" : " reels") + ", embedded live from Instagram" : "");
 }
 
 function applyMode(){
@@ -781,8 +946,15 @@ function applyMode(){
 function render(){ renderHeader(); renderWork(); applyMode(); }
 
 /* ---------------- categories, tags & filtering ---------------- */
+var FEAT = "__featured__";   /* the "★ Featured" chip — a flag on reels, not a category */
+function featuredCount(){ return state.pieces.filter(function(p){ return p.featured; }).length; }
 function matchesFilter(p){
-  return !activeFilter || (p.tags && p.tags.indexOf(activeFilter) >= 0);
+  if(!activeFilter) return true;
+  if(activeFilter === FEAT) return !!p.featured;
+  return !!(p.tags && p.tags.indexOf(activeFilter) >= 0);
+}
+function filterAvailable(f){
+  return f === FEAT ? featuredCount() > 0 : visibleCategories().indexOf(f) >= 0;
 }
 /* visitors never get a chip that leads to an empty page */
 function visibleCategories(){
@@ -799,6 +971,7 @@ function filterFromHash(){
   var h = (location.hash || "").replace(/^#/, "");
   try{ h = decodeURIComponent(h); }catch(e){}
   if(!h) return null;
+  if(slug(h) === "featured") return featuredCount() ? FEAT : null;
   var cats = visibleCategories();
   for(var i = 0; i < cats.length; i++) if(slug(cats[i]) === slug(h)) return cats[i];
   return null;
@@ -819,7 +992,7 @@ function neighborIndex(i, dir){
 /* Show and hide reels in place. Hiding keeps each loaded embed alive, where
    taking it out of the page would make Instagram reload it on the way back. */
 function applyFilter(animate){
-  if(activeFilter && visibleCategories().indexOf(activeFilter) < 0){ activeFilter = null; syncHash(); }
+  if(activeFilter && !filterAvailable(activeFilter)){ activeFilter = null; syncHash(); }
   var any = false, first = true;
   state.pieces.forEach(function(p, i){
     var el = built[p.id]; if(!el) return;
@@ -839,7 +1012,8 @@ function applyFilter(animate){
   var nm = document.getElementById("no-match");
   if(nm){
     nm.hidden = any || !state.pieces.length;
-    nm.textContent = any ? "" : "No reels tagged “" + (activeFilter || "") + "” yet.";
+    nm.textContent = any ? "" : activeFilter === FEAT ? "No featured reels yet." :
+      "No reels tagged “" + (activeFilter || "") + "” yet.";
   }
   renderFilters();
 }
@@ -853,9 +1027,10 @@ function renderFilters(){
   var el = document.getElementById("filters"); if(!el) return;
   var ae = document.activeElement;
   var refocus = (ae && el.contains(ae)) ? ae.getAttribute("data-filter") : null;
-  var cats = visibleCategories();
-  if(!cats.length){ el.innerHTML = ""; return; }
+  var cats = visibleCategories(), nf = featuredCount();
+  if(!cats.length && !nf){ el.innerHTML = ""; return; }
   var html = chipHTML(null, "All", state.pieces.length);
+  if(nf) html += chipHTML(FEAT, "★ Featured", nf).replace('class="chip', 'class="chip chip-feat');
   cats.forEach(function(c){ html += chipHTML(c, c, countFor(c)); });
   el.innerHTML = html;
   /* keep keyboard focus on the chip you were on */
@@ -920,11 +1095,19 @@ function renderTagRow(el, p){
   }
 }
 function refreshTagRows(){
-  state.pieces.forEach(function(p){ var el = built[p.id]; if(el) renderTagRow(el, p); });
+  state.pieces.forEach(function(p){ var el = built[p.id]; if(el){ renderTagRow(el, p); renderFeatured(el, p); } });
+}
+function renderFeatured(el, p){
+  var on = !!p.featured;
+  el.classList.toggle("featured", on);
+  var badge = el.querySelector("[data-featbadge]"); if(badge) badge.hidden = !on;
+  var b = el.querySelector("[data-feature]");
+  if(b){ b.setAttribute("aria-pressed", on); b.innerHTML = on ? "&#9733; Featured" : "&#9734; Feature"; b.classList.toggle("on", on); }
 }
 /* "cinematic" and "Cinematic" would share one #link, so treat them as the same */
 function catExists(name, except){
   var s = slug(name);
+  if(s === "featured" || s === "all") return true;   /* taken by the built-in chips */
   return state.categories.some(function(c){ return c !== except && slug(c) === s; });
 }
 function addCategory(){
@@ -980,7 +1163,7 @@ document.addEventListener("input", function(e){
   var host = el.closest("[data-id]");
   var val = el.textContent.replace(/ /g, " ").replace(/\s+/g, " ").trim();
   if(host){ var p = byId(host.dataset.id); if(p) p[name] = val; }
-  else { state.header[name] = val; if(name === "name") renderHeaderTitle(); }
+  else { state.header[name] = val; if(name === "name") renderHeaderTitle(); renderHeaderExtras(); }
   save();
 });
 function renderHeaderTitle(){
@@ -1033,12 +1216,20 @@ document.getElementById("url-input").addEventListener("keydown", function(e){
 });
 
 document.addEventListener("click", function(e){
-  var b = e.target.closest("[data-move],[data-remove]");
+  var b = e.target.closest("[data-move],[data-remove],[data-feature]");
   if(!b) return;
   var host = b.closest("[data-id]"); if(!host) return;
   var id = host.dataset.id;
   var i = state.pieces.findIndex(function(p){ return p.id === id; });
   if(i < 0) return;
+
+  if(b.dataset.feature){
+    if(!editing()) return;
+    state.pieces[i].featured = !state.pieces[i].featured;
+    save(); renderFeatured(host, state.pieces[i]);
+    if(activeFilter === FEAT && !featuredCount()) applyFilter(false); else renderFilters();
+    return;
+  }
 
   if(b.dataset.remove){
     var title = state.pieces[i].title;
@@ -1227,9 +1418,48 @@ function bootPoll(){
   }
 })();
 
+/* ---------------- layout: grid / list ---------------- */
+/* Grid lets someone skim every reel in a few screens; list gives each one room
+   beside its write-up. The visitor's choice is remembered on their device. */
+var VIEW_KEY = "pf-view";
+function getView(){
+  var v = null; try{ v = localStorage.getItem(VIEW_KEY); }catch(e){}
+  return (v === "list" || v === "grid") ? v : "grid";
+}
+function setView(v, persist){
+  document.getElementById("work").classList.toggle("grid", v === "grid");
+  [].forEach.call(document.querySelectorAll("#view-toggle [data-view]"), function(b){
+    var on = b.getAttribute("data-view") === v;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+  if(persist){ try{ localStorage.setItem(VIEW_KEY, v); }catch(e){} }
+}
+document.getElementById("view-toggle").addEventListener("click", function(e){
+  var b = e.target.closest("[data-view]"); if(!b) return;
+  setView(b.getAttribute("data-view"), true);
+  scrollToWorkIfStuck();
+});
+
+/* ---------------- back to top ---------------- */
+(function(){
+  var btn = document.getElementById("to-top"); if(!btn) return;
+  btn.hidden = false;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var show = (window.pageYOffset || document.documentElement.scrollTop) > window.innerHeight * 1.5;
+    btn.classList.toggle("show", show);
+    btn.tabIndex = show ? 0 : -1;
+  }
+  window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
+  btn.addEventListener("click", function(){ window.scrollTo({top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth"}); });
+  update();
+})();
+
 /* ---------------- go ---------------- */
 editMode = editable && EDIT_PARAM;   /* ?edit opens straight into edit mode */
 activeFilter = filterFromHash();     /* andn.mov/#cinematic opens pre-filtered */
+setView(getView(), false);
 render();
 document.getElementById("boot-name").textContent = state.header.name || "Selected work";
 if(draftSetAside){
